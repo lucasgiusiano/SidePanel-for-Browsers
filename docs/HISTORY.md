@@ -20,7 +20,7 @@ relevante. Las 5 entradas más recientes van completas; las anteriores se conden
 
 ## 2026-12-17 — Nombre visible "SidePanel for Browsers"
 - **Spec:** sin spec
-- **Commits:** `8276068` (links del repo), sin commit (texto visible)
+- **Commits:** `8276068` (links del repo), `01df25e` (texto visible, instalador y versión 1.0.18)
 - **Qué cambió:**
   - El repo de GitHub pasó a `SidePanel-for-Browsers` y el de la landing a `SidePanel-for-Browsers-Page` (GitHub redirige las URLs viejas).
   - Todo texto visible de la app dice "SidePanel for Browsers": títulos de ventana, MessageBox, tooltip de la bandeja, versión en Configuración, exportar configuración y los 9 idiomas de `Translations.cs`.
