@@ -131,8 +131,8 @@ weren't asked during setup.
 ## Building from source
 
 ```powershell
-git clone https://github.com/lucasgiusiano/QuickPanel.git
-cd QuickPanel
+git clone https://github.com/lucasgiusiano/SidePanel-for-Browsers.git
+cd SidePanel-for-Browsers
 dotnet publish QuickPanel.csproj -c Release -r win-x64 --self-contained true -o publish
 ```
 
