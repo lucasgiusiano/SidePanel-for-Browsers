@@ -159,7 +159,7 @@ tiempos `[perf]` (apertura de panel, `SettingsService.Save` > 5 ms, `RebuildApps
 
 | ID | Estado | Sev. | Área | Título |
 |---|---|---|---|---|
-| QP-061 | Por verificar | Media | [release] | Paquete de la Store armado sin Visual Studio (`store/build-msix.ps1`): sin certificar todavía |
+| QP-061 | Por verificar | Media | [release] | Paquete de la Store armado sin Visual Studio (`store/build-msix.ps1`): aceptado, en certificación |
 | QP-062 | Abierto | Baja | [release] | Tag huérfano `v2.0.0` en GitHub, anterior a `v1.0.8` y sin release |
 | QP-063 | Por verificar | Media | [release] | Instalador renombrado a "SidePanel for Browsers": actualización sobre una versión previa sin probar |
 | QP-064 | Abierto | Baja | [tooling] | `graphify` no está disponible en la terminal: el grafo no se actualiza tras los cambios |
@@ -172,7 +172,8 @@ tiempos `[perf]` (apertura de panel, `SettingsService.Save` > 5 ms, `RebuildApps
 - **Estado:** Por verificar · **Severidad:** Media · **Área:** [release] · **Origen:** publicación 1.0.18
 - **Dónde:** `store/build-msix.ps1` (reemplaza el build del `.wapproj`, que necesita Visual Studio con empaquetado MSIX, ausente en esta PC).
 - **Síntoma posible:** que la Store rechace el `.appxbundle` o que la app empaquetada se comporte distinto a las versiones armadas por Visual Studio (manifiesto, `resources.pri`, idioma `es-ES`, carpeta `QuickPanel\`). El manifiesto se comparó con uno equivalente, pero el paquete no se pudo instalar localmente porque va sin firmar.
-- **Cómo verificar:** Partner Center marca el paquete como *Validated*, la 1.0.18.0 pasa certificación y, actualizada desde la Store, arranca, conserva settings y sesiones, y el inicio con Windows sigue funcionando.
+- **Avance (2026-12-17):** Partner Center aceptó el `.appxbundle` y la *Submission 9* entró en certificación. Falta el resultado.
+- **Cómo verificar:** la 1.0.18.0 pasa certificación y, actualizada desde la Store, arranca, conserva settings y sesiones, y el inicio con Windows sigue funcionando.
 
 ### QP-062 — Tag huérfano `v2.0.0` en GitHub
 - **Estado:** Abierto · **Severidad:** Baja · **Área:** [release] · **Origen:** publicación 1.0.18

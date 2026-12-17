@@ -23,10 +23,10 @@ relevante. Las 5 entradas más recientes van completas; las anteriores se conden
 - **Commits:** `7936f42` (tag `v1.0.18`), `6b15f03` (scripts, skill y docs de publicación)
 - **Qué cambió:**
   - GitHub Release `v1.0.18` con instalador, ZIP portable y notas escritas a mano (todo lo nuevo desde `v1.0.12`).
-  - Store: borrador *Submission 9* con las fichas de los 9 idiomas actualizadas por CSV (descripción, notas de la versión y 20 características; portugués puesto al día) y el paquete `1.0.18.0` armado sin Visual Studio, pendiente de que Lucas lo suba y lo envíe a certificación.
+  - Store: borrador *Submission 9* con las fichas de los 9 idiomas actualizadas por CSV (descripción, notas de la versión y 20 características; portugués puesto al día) y el paquete `1.0.18.0` armado sin Visual Studio. Lucas lo subió (Partner Center lo aceptó) y envió la *Submission 9* a certificación el 2026-12-17; se publica sola al aprobarse.
   - Proceso estandarizado en la skill `/release` (D-021): versión → GitHub → paquete → textos → Partner Center.
 - **Piezas nuevas:** `store/bump-version.ps1`, `store/build-msix.ps1`, `store/update-listing.ps1`, `store/listing-1.0.18.json`, `.claude/skills/release/SKILL.md`. `Package.appxmanifest` en 1.0.18.0.
-- **Pendiente:** QP-061 a QP-064; subir el `.appxbundle` y enviar a certificación.
+- **Pendiente:** resultado de la certificación (QP-061); QP-062 a QP-064.
 
 ## 2026-12-17 — Nombre visible "SidePanel for Browsers"
 - **Spec:** sin spec
