@@ -20,7 +20,7 @@ relevante. Las 5 entradas más recientes van completas; las anteriores se conden
 
 ## 2026-12-17 — Publicación 1.0.18 y proceso estándar `/release`
 - **Spec:** sin spec
-- **Commits:** `7936f42` (tag `v1.0.18`), sin commit (scripts, skill y docs de publicación)
+- **Commits:** `7936f42` (tag `v1.0.18`), `6b15f03` (scripts, skill y docs de publicación)
 - **Qué cambió:**
   - GitHub Release `v1.0.18` con instalador, ZIP portable y notas escritas a mano (todo lo nuevo desde `v1.0.12`).
   - Store: borrador *Submission 9* con las fichas de los 9 idiomas actualizadas por CSV (descripción, notas de la versión y 20 características; portugués puesto al día) y el paquete `1.0.18.0` armado sin Visual Studio, pendiente de que Lucas lo suba y lo envíe a certificación.
