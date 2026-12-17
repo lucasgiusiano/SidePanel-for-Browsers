@@ -36,13 +36,13 @@ public partial class EditAppDialog : Window
         var url = InUrl.Text.Trim();
         if (string.IsNullOrEmpty(url))
         {
-            MessageBox.Show(Loc.T("AddApp_NeedUrl"), "QuickPanel", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(Loc.T("AddApp_NeedUrl"), "SidePanel for Browsers", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
         if (!url.StartsWith("http://") && !url.StartsWith("https://")) url = "https://" + url;
         if (!Uri.TryCreate(url, UriKind.Absolute, out _))
         {
-            MessageBox.Show(Loc.T("AddApp_NeedUrl"), "QuickPanel", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(Loc.T("AddApp_NeedUrl"), "SidePanel for Browsers", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 

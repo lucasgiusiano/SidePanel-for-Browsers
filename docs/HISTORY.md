@@ -18,6 +18,18 @@ relevante. Las 5 entradas más recientes van completas; las anteriores se conden
 
 ---
 
+## 2026-12-17 — Nombre visible "SidePanel for Browsers"
+- **Spec:** sin spec
+- **Commits:** `8276068` (links del repo), sin commit (texto visible)
+- **Qué cambió:**
+  - El repo de GitHub pasó a `SidePanel-for-Browsers` y el de la landing a `SidePanel-for-Browsers-Page` (GitHub redirige las URLs viejas).
+  - Todo texto visible de la app dice "SidePanel for Browsers": títulos de ventana, MessageBox, tooltip de la bandeja, versión en Configuración, exportar configuración y los 9 idiomas de `Translations.cs`.
+  - El instalador se llama "SidePanel for Browsers" (antes "SidePanel for Edge") y borra los accesos directos con el nombre viejo al actualizar.
+  - El código, el `.exe`, las rutas de datos (`%AppData%\QuickPanel`) y los identificadores siguen como QuickPanel (D-020).
+  - Versión 1.0.18 publicada en GitHub Releases (el anterior era `v1.0.12`); la Store sigue en 1.0.17.0.
+- **Piezas nuevas:** `[InstallDelete]` en `installer.iss`. Sin settings ni claves nuevas.
+- **Pendiente:** prueba manual: textos en Configuración, bandeja y diálogos; actualizar con el instalador sobre una versión previa y ver que no queden accesos directos duplicados.
+
 ## 2026-12-05 — Íconos correctos
 - **Spec:** docs/specs/004-iconos-correctos/
 - **Commits:** `41ad634`
@@ -59,18 +71,8 @@ relevante. Las 5 entradas más recientes van completas; las anteriores se conden
 - **Piezas nuevas:** `SettingsService.WriteFileAtomic` / `CleanupStaleTemps`, `SettingsWindow.UpdatePreloadEnabled`, `OverlayManager._proxyAppId`.
 - **Pendiente:** prueba manual (checklist en `tasks.md`); QP-052.
 
-## 2026-11-29 — Sync al cerrar en Realtime y correcciones menores
-- **Spec:** docs/specs/001-sync-cierre-y-menores/
-- **Commits:** `c2a0792`
-- **Qué cambió:**
-  - Realtime sube lo pendiente al salir: `SyncOnCloseAsync` cubre Realtime, espera un sync en curso y retiene el gate durante la subida (`SyncCoreAsync`); `OnExit` lo corre en el pool con tope de 10 s (QP-005).
-  - La preview de apertura se corta si el panel o el navegador se minimizan (QP-022).
-  - `history.json` corrupto se aparta como `.bad` y se intenta la migración (QP-014).
-  - Caché negativa de 5 min para íconos custom locales rotos (QP-007); `OpenStartTs` se limpia al reabrir un panel ya cargado (QP-015).
-- **Piezas nuevas:** `CloudSyncService.SyncCoreAsync` (privado). Sin settings ni claves nuevas.
-- **Pendiente:** prueba manual (checklist en `tasks.md`); QP-046 a QP-048 y QP-050 (riesgos que señaló la revisión, previos o inocuos).
-
 ## Anteriores
+- **Spec 001 (2026-11-29, `c2a0792`)** — Realtime sube lo pendiente al salir (QP-005), preview cortada al minimizar (QP-022), `history.json` corrupto apartado (QP-014), caché negativa de íconos locales (QP-007). Pendiente: QP-046 a QP-048, QP-050.
 - **Iteración 3 (nov 2026, `705d040`)** — Toast propio, descargas al navegador por rebote en `127.0.0.1`, proxy global con reinicio. Pendiente: QP-029 a QP-045.
 - **Iteración 2 (nov 2026, `eb2f039`…`cd09eb3`)** — Precalentamiento de WebView2, precarga al pasar el mouse (`PreloadPanels`), fundido de la preview. Pendiente: QP-018 a QP-028; D-016.
 - **Iteración 1 (nov 2026, `496a713`)** — IconCache sin bloquear la UI, `SaveSoon`, `history.json`, capturas de preview cada 30 s, reposo ligero (`LowMemoryWhenHidden`), `DebugLog`/`PerfLog`. Pendiente: QP-001 a QP-017.

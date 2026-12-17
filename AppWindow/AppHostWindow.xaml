@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:loc="clr-namespace:QuickPanel.Services"
         xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
-        Title="QuickPanel App"
+        Title="SidePanel for Browsers App"
         Width="440" Height="760"
         WindowStyle="None" AllowsTransparency="False" Background="{DynamicResource Md3Surface}"
         ShowInTaskbar="False"

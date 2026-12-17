@@ -122,7 +122,7 @@ public partial class AddAppDialog : Window
 
         if (string.IsNullOrEmpty(url))
         {
-            MessageBox.Show(Loc.T("AddApp_NeedUrl"), "QuickPanel", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(Loc.T("AddApp_NeedUrl"), "SidePanel for Browsers", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
         if (!url.StartsWith("http://") && !url.StartsWith("https://")) url = "https://" + url;

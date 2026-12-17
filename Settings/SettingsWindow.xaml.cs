@@ -37,7 +37,7 @@ public partial class SettingsWindow : Window
         LoadState();
         RefreshSyncState();
 
-        VersionText.Text = $"QuickPanel v{StartupService.AppVersionString}";
+        VersionText.Text = $"SidePanel for Browsers v{StartupService.AppVersionString}";
 
         Deactivated += OnDeactivated;
     }
@@ -443,7 +443,7 @@ public partial class SettingsWindow : Window
         if (mgr == null)
         {
             MessageBox.Show(Loc.T("Settings_MoveFromButton"),
-                "QuickPanel", MessageBoxButton.OK, MessageBoxImage.Information);
+                "SidePanel for Browsers", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
         mgr.EnterMoveMode();
@@ -838,7 +838,7 @@ public partial class SettingsWindow : Window
         if (hk.IsSet && ActionHotkeyTaken(hk, action))
         {
             MessageBox.Show(Loc.T("Common_DuplicateHotkey"),
-                "QuickPanel", MessageBoxButton.OK, MessageBoxImage.Warning);
+                "SidePanel for Browsers", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
@@ -905,20 +905,20 @@ public partial class SettingsWindow : Window
     {
         var dlg = new Microsoft.Win32.SaveFileDialog
         {
-            Filter   = "QuickPanel config (*.json)|*.json",
-            FileName = "quickpanel-config.json"
+            Filter   = "SidePanel for Browsers config (*.json)|*.json",
+            FileName = "sidepanel-for-browsers-config.json"
         };
         if (dlg.ShowDialog() == true)
         {
             try
             {
                 SettingsService.Export(dlg.FileName);
-                MessageBox.Show(Loc.T("Settings_ExportOk"), "QuickPanel",
+                MessageBox.Show(Loc.T("Settings_ExportOk"), "SidePanel for Browsers",
                     MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch
             {
-                MessageBox.Show(Loc.T("Settings_ExportFail"), "QuickPanel",
+                MessageBox.Show(Loc.T("Settings_ExportFail"), "SidePanel for Browsers",
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -928,7 +928,7 @@ public partial class SettingsWindow : Window
     {
         var dlg = new Microsoft.Win32.OpenFileDialog
         {
-            Filter = "QuickPanel config (*.json)|*.json"
+            Filter = "SidePanel for Browsers config (*.json)|*.json"
         };
         if (dlg.ShowDialog() == true)
         {
@@ -936,13 +936,13 @@ public partial class SettingsWindow : Window
             {
                 ThemeService.Apply(SettingsService.Current.SeedColor, SettingsService.Current.ThemeMode);
                 App.ReanchorAllPanels();
-                MessageBox.Show(Loc.T("Settings_ImportOk"), "QuickPanel",
+                MessageBox.Show(Loc.T("Settings_ImportOk"), "SidePanel for Browsers",
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 Close();
             }
             else
             {
-                MessageBox.Show(Loc.T("Settings_ImportFail"), "QuickPanel",
+                MessageBox.Show(Loc.T("Settings_ImportFail"), "SidePanel for Browsers",
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -985,7 +985,7 @@ public partial class SettingsWindow : Window
         catch (Exception ex)
         {
             LogSyncError(ex);
-            MessageBox.Show(Loc.T("Sync_Error"), "QuickPanel", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(Loc.T("Sync_Error"), "SidePanel for Browsers", MessageBoxButton.OK, MessageBoxImage.Error);
         }
         finally
         {
@@ -1094,7 +1094,7 @@ public partial class SettingsWindow : Window
 
     private async void SyncUnlink_Click(object sender, RoutedEventArgs e)
     {
-        var confirm = MessageBox.Show(Loc.T("Sync_UnlinkConfirm"), "QuickPanel",
+        var confirm = MessageBox.Show(Loc.T("Sync_UnlinkConfirm"), "SidePanel for Browsers",
             MessageBoxButton.YesNo, MessageBoxImage.Question);
         if (confirm != MessageBoxResult.Yes) return;
 
@@ -1118,7 +1118,7 @@ public partial class SettingsWindow : Window
     {
         ThemeService.Apply(SettingsService.Current.SeedColor, SettingsService.Current.ThemeMode);
         App.ReanchorAllPanels();
-        MessageBox.Show(Loc.T("Sync_DownloadOk"), "QuickPanel", MessageBoxButton.OK, MessageBoxImage.Information);
+        MessageBox.Show(Loc.T("Sync_DownloadOk"), "SidePanel for Browsers", MessageBoxButton.OK, MessageBoxImage.Information);
         Close();
     }
 
@@ -1135,7 +1135,7 @@ public partial class SettingsWindow : Window
         };
         if (key.Length == 0) return;
         var icon = outcome == SyncOutcome.Failed ? MessageBoxImage.Error : MessageBoxImage.Information;
-        MessageBox.Show(Loc.T(key), "QuickPanel", MessageBoxButton.OK, icon);
+        MessageBox.Show(Loc.T(key), "SidePanel for Browsers", MessageBoxButton.OK, icon);
     }
 
     private static void LogSyncError(Exception ex)

@@ -76,7 +76,7 @@ internal static class AppContextMenu
         Row("✎", Loc.T("Common_Edit"), () => manager.EditApp(app));
         Row("✕", Loc.T("Common_Remove"), () =>
         {
-            if (MessageBox.Show(string.Format(Loc.T("Common_RemoveApp"), app.Name), "QuickPanel",
+            if (MessageBox.Show(string.Format(Loc.T("Common_RemoveApp"), app.Name), "SidePanel for Browsers",
                     MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
                 manager.RemoveApp(app);
         });

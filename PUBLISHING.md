@@ -26,7 +26,7 @@ GitHub compila, quita los `.pdb` y publica `QuickPanel-v1.0.0.zip` en Releases.
 - La app empaquetada como **MSIX** con capability `runFullTrust` (necesaria por el uso de Win32 / hooks).
 
 ### Paso 1 — Reservar el nombre
-Partner Center → Apps and games → New product → reservar "QuickPanel".
+Partner Center → Apps and games → New product → reservar el nombre visible ("SidePanel for Browsers"; el código se sigue llamando QuickPanel).
 
 ### Paso 2 — Empaquetar como MSIX
 Con Visual Studio Community (gratis):

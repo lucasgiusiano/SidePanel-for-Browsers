@@ -1,9 +1,11 @@
-; Inno Setup script - QuickPanel / SidePanel for Edge
+; Inno Setup script - QuickPanel (codigo) / SidePanel for Browsers (nombre visible)
 ; Instalador self-contained (no requiere .NET instalado).
 ; Compilar con: ISCC.exe installer.iss
 
-#define MyAppName "SidePanel for Edge"
-#define MyAppVersion "1.0.17"
+#define MyAppName "SidePanel for Browsers"
+; Nombre visible anterior: sus accesos directos se borran al actualizar ([InstallDelete]).
+#define OldAppName "SidePanel for Edge"
+#define MyAppVersion "1.0.18"
 #define MyAppPublisher "Lucas Giusiano"
 #define MyAppExeName "QuickPanel.exe"
 ; Carpeta generada por: dotnet publish -c Release -r win-x64 --self-contained true -o publish
@@ -39,6 +41,11 @@ Name: "startup"; Description: "Iniciar {#MyAppName} con Windows"; GroupDescripti
 [Files]
 ; Empaqueta TODA la carpeta publish (self-contained: incluye el runtime de .NET).
 Source: "{#PublishDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+
+[InstallDelete]
+; Accesos directos con el nombre visible anterior (instalaciones previas a 1.0.18).
+Type: files; Name: "{group}\{#OldAppName}.lnk"
+Type: files; Name: "{userdesktop}\{#OldAppName}.lnk"
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"

@@ -17,7 +17,7 @@ internal sealed class AuthPopupWindow : Window
     public AuthPopupWindow(Window owner, CoreWebView2WindowFeatures features)
     {
         Owner = owner; // ventana propia: el panel no se autooculta al activarla
-        Title = "QuickPanel";
+        Title = "SidePanel for Browsers";
         // Los px CSS del window.open equivalen a DIPs de WPF.
         Width = features.HasSize ? Math.Max(features.Width, 420) : 500;
         Height = features.HasSize ? Math.Max(features.Height, 520) : 650;

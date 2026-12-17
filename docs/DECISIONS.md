@@ -32,6 +32,7 @@ un agente queda `Pendiente` hasta que Lucas lo confirme.
 | D-017 | Vigente | Trabajo con agentes y `docs/` como memoria |
 | D-018 | Vigente | Un solo clasificador de links: dominio base o login → panel |
 | D-019 | Vigente | Ícono declarado por la página cuando el host no tiene `favicon.ico` propio |
+| D-020 | Vigente | Nombre visible "SidePanel for Browsers", nombre interno QuickPanel |
 
 ## Decisiones
 
@@ -130,3 +131,10 @@ un agente queda `Pendiente` hasta que Lucas lo confirme.
 - **Por qué:** DuckDuckGo y Google s2 devuelven el ícono del dominio padre para subdominios de Google (Calendar mostraba la "G"); solo la página con sesión declara el ícono real. Reemplaza en parte la decisión no registrada de no usar el favicon de WebView2: se descartó por calidad porque se usaba la imagen reducida de `GetFaviconAsync`; acá se descarga la URL original.
 - **Descartado:** íconos empaquetados (marcas dentro del paquete de Store); `GetFaviconAsync`; adoptar siempre el ícono de la página (rompe apps con `favicon.ico` propio y captura badges).
 - **Consecuencia aceptada:** favicons dinámicos (fecha de Calendar, punto de no leídos) quedan como estaban al primer panel de la sesión.
+
+### D-020 — Nombre visible "SidePanel for Browsers", nombre interno QuickPanel
+- **Estado:** Vigente · **Fecha:** 2026-12-17
+- **Decisión (Lucas):** el producto se llama "SidePanel for Browsers" en todo lo que ve el usuario (textos de la app, instalador, README) y en los repos de GitHub (`SidePanel-for-Browsers`, `SidePanel-for-Browsers-Page`). El código, el `.exe`, las rutas de datos, los identificadores (mutex, `StartupTaskId`, entrada `Run`, `AppId` del instalador, `AppName` de sync, archivo remoto de sync) y los docs internos (`docs/`, agentes) siguen como QuickPanel.
+- **Por qué:** cambiar rutas e identificadores haría perder configuración, sesiones de WebView2 y sync a los usuarios, y rompería el inicio automático y la actualización del instalador, sin beneficio visible.
+- **Descartado:** renombrar namespaces, proyecto y `.exe`; migrar `%AppData%\QuickPanel`.
+- **Consecuencia:** la política de privacidad de la landing sigue citando `%AppData%\QuickPanel`, que es la carpeta real.

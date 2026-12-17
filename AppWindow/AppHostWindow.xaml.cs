@@ -776,7 +776,7 @@ public partial class AppHostWindow : Window
             if (IsClosed) return; // ya cerrado: no mostrar "WebView2 falló" por un panel que no existe
 
             MessageBox.Show(string.Format(Loc.T("AppHost_WebView2Failed"), ex.Message),
-                "QuickPanel", MessageBoxButton.OK, MessageBoxImage.Error);
+                "SidePanel for Browsers", MessageBoxButton.OK, MessageBoxImage.Error);
             ForceClose();
         }
     }

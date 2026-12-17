@@ -1,6 +1,6 @@
 <div align="center">
 
-# QuickPanel
+# SidePanel for Browsers
 
 **Microsoft Edge's sidebar, back from the dead — and better.**
 
@@ -17,14 +17,14 @@ A floating panel that anchors to your browser and opens your favorite web apps
 
 ## What is this?
 
-Microsoft removed Edge's app sidebar. QuickPanel brings it back as a native Windows app: a
+Microsoft removed Edge's app sidebar. SidePanel for Browsers brings it back as a native Windows app: a
 floating button anchored to your browser that opens your favorite web apps in native panels
 with persistent sessions.
 
-Despite the name, it isn't limited to Edge: it works with whichever Chromium-based browser you
+It isn't limited to Edge: it works with whichever Chromium-based browser you
 have set as your Windows default — **Edge, Chrome, Brave, Opera, or Vivaldi**.
 
-Unlike browser extensions (which rely on iframes and break on Gmail, WhatsApp, etc.), QuickPanel
+Unlike browser extensions (which rely on iframes and break on Gmail, WhatsApp, etc.), SidePanel for Browsers
 uses **WebView2** — the same engine as the browser itself — so **any site loads without
 restrictions**.
 
@@ -107,7 +107,7 @@ Pick whichever fits you:
 - **Installer** — download `QuickPanelSetup.exe` from [Releases](../../releases) and run it. No
   admin rights required. Adds a Start Menu shortcut and an uninstaller.
 - **Portable** — download `QuickPanel-<version>.zip` from [Releases](../../releases), extract it
-  anywhere (e.g. `C:\Tools\QuickPanel`), and run `QuickPanel.exe`. Nothing is installed.
+  anywhere (e.g. `C:\Tools\SidePanel`), and run `QuickPanel.exe`. Nothing is installed.
 
 After installing (any method), enable "Start with Windows" from Settings if you want it and
 weren't asked during setup.
@@ -115,7 +115,7 @@ weren't asked during setup.
 > **Requirement**: [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
 > (preinstalled on Windows 11; installed automatically with an up-to-date Edge on Windows 10).
 >
-> **Browser**: QuickPanel anchors to your default Windows browser. Works with any Chromium-based
+> **Browser**: SidePanel for Browsers anchors to your default Windows browser. Works with any Chromium-based
 > browser (Edge, Chrome, Brave, Opera, Vivaldi). If your default is something else (e.g. Firefox),
 > the app will let you know on startup and won't be able to anchor.
 
@@ -129,6 +129,8 @@ weren't asked during setup.
 - Drag from the handle (`⠿`) of a row in Manage Apps to reorder.
 
 ## Building from source
+
+The codebase still uses its original internal name, **QuickPanel** (project, executable and data folder).
 
 ```powershell
 git clone https://github.com/lucasgiusiano/SidePanel-for-Browsers.git

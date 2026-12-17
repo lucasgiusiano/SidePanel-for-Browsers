@@ -428,7 +428,7 @@ public partial class ManageAppsWindow : Window
         if (hk.IsSet && IsHotkeyTaken(hk, app))
         {
             MessageBox.Show(Loc.T("Common_DuplicateHotkey"),
-                "QuickPanel", MessageBoxButton.OK, MessageBoxImage.Warning);
+                "SidePanel for Browsers", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
@@ -706,7 +706,7 @@ public partial class ManageAppsWindow : Window
 
     private void Remove(AppEntry app)
     {
-        if (MessageBox.Show(string.Format(Loc.T("Common_RemoveApp"), app.Name), "QuickPanel",
+        if (MessageBox.Show(string.Format(Loc.T("Common_RemoveApp"), app.Name), "SidePanel for Browsers",
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
             return;
 

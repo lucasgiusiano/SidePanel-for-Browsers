@@ -63,7 +63,7 @@ public partial class App : Application
             _restarting = false;
             System.Diagnostics.Debug.WriteLine($"[QuickPanel] RestartApp falló: {ex}");
             System.Windows.MessageBox.Show(Loc.T("App_RestartFailed"),
-                "QuickPanel", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
+                "SidePanel for Browsers", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
         }
         app.ExitApp();
     }
@@ -105,7 +105,7 @@ public partial class App : Application
             if (!isNew)
             {
                 System.Windows.MessageBox.Show(Loc.T("App_RestartFailed"),
-                    "QuickPanel", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
+                    "SidePanel for Browsers", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
                 Shutdown();
                 return;
             }
@@ -172,7 +172,7 @@ public partial class App : Application
         {
             System.Windows.MessageBox.Show(
                 Loc.T("App_ChangeBrowser"),
-                "QuickPanel", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
+                "SidePanel for Browsers", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
         }
         else
         {
@@ -230,7 +230,7 @@ public partial class App : Application
         {
             Icon    = icon,
             Visible = true,
-            Text    = "QuickPanel"
+            Text    = "SidePanel for Browsers"
         };
 
         var menu = new WinForms.ContextMenuStrip();

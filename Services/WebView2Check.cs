@@ -25,7 +25,7 @@ public static class WebView2Check
         {
             var r = MessageBox.Show(
                 Loc.T("WebView2_Missing"),
-                "QuickPanel",
+                "SidePanel for Browsers",
                 MessageBoxButton.YesNo, MessageBoxImage.Warning);
 
             if (r == MessageBoxResult.Yes)
