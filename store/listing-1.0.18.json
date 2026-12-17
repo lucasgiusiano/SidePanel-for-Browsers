@@ -1,0 +1,302 @@
+{
+  "version": "1.0.18",
+  "notes": "Textos de la ficha de la Store para 1.0.18. Lo aplica store/update-listing.ps1 sobre el CSV exportado de Partner Center. description reemplaza la descripcion completa; descriptionAppend agrega viñetas despues de la ultima viñeta existente; releaseNotes reemplaza las notas; features pisa solo las filas FeatureN indicadas.",
+  "languages": {
+    "en": {
+      "descriptionAppend": [
+        "- Panels open almost instantly: they preload when you hover over an icon, with an opening animation (Quick, Fancy or Off)",
+        "- Sign-ins stay in the panel — “Continue with Google”, switching accounts and login pop-ups work without leaving the app, while links to other sites open in your browser",
+        "- Downloads from a panel go straight to your browser's download list",
+        "- Choose the dock size: Normal, Medium or Slim",
+        "- Proxy support for networks that require one"
+      ],
+      "releaseNotes": [
+        "New: Panels open almost instantly — they preload when you hover over an icon, with an opening animation (Quick, Fancy or Off).",
+        "New: Sign-ins stay in the panel — “Continue with Google”, switching accounts and login pop-ups work without leaving the app.",
+        "New: Downloads from a panel go straight to your browser's download list.",
+        "New: Dock size — Normal, Medium or Slim.",
+        "New: Proxy support.",
+        "Improved: Every app shows its real icon, including ChatGPT, Notion, Discord and Google Calendar.",
+        "Improved: Hidden panels use less memory without losing notifications or unread counts.",
+        "Improved: Cloud Sync keeps PC-specific settings on each PC and uploads pending changes when you exit.",
+        "Improved: More stability — panels recover from WebView2 crashes and settings can no longer get corrupted."
+      ],
+      "features": {
+        "1": "Anchors automatically to every browser window, even several at once",
+        "3": "Sign-ins stay in the panel: Google sign-in, account switching and login pop-ups",
+        "6": "Global keyboard shortcuts and optional start with Windows",
+        "7": "Downloads go straight to your browser's download list",
+        "10": "Every app shows its real icon, detected automatically",
+        "15": "Dock on the left, right or bottom edge (top in desktop mode), in three sizes",
+        "20": "Instant panels: preloaded on hover, with an opening animation"
+      }
+    },
+    "es-es": {
+      "descriptionAppend": [
+        "- Los paneles abren casi al instante: se precargan al acercar el mouse a su ícono, con animación de apertura (Quick, Fancy u Off)",
+        "- Los inicios de sesión quedan en el panel — “Continuar con Google”, el cambio de cuenta y las ventanas de login funcionan sin salir de la app; los links a otros sitios se abren en tu navegador",
+        "- Las descargas de un panel van directo a la lista de descargas de tu navegador",
+        "- Elegí el tamaño del dock: Normal, Medium o Slim",
+        "- Soporte de proxy para redes que lo requieren"
+      ],
+      "releaseNotes": [
+        "Nuevo: Los paneles abren casi al instante — se precargan al acercar el mouse a su ícono, con animación de apertura (Quick, Fancy u Off).",
+        "Nuevo: Los inicios de sesión quedan en el panel — “Continuar con Google”, el cambio de cuenta y las ventanas de login funcionan sin salir de la app.",
+        "Nuevo: Las descargas de un panel van directo a la lista de descargas de tu navegador.",
+        "Nuevo: Tamaño del dock — Normal, Medium o Slim.",
+        "Nuevo: Soporte de proxy.",
+        "Mejorado: Cada app muestra su ícono real, incluidos ChatGPT, Notion, Discord y Google Calendar.",
+        "Mejorado: Los paneles ocultos usan menos memoria sin perder notificaciones ni contadores de no leídos.",
+        "Mejorado: La sincronización en la nube mantiene en cada PC sus ajustes propios y sube los cambios pendientes al salir.",
+        "Mejorado: Más estabilidad — los paneles se recuperan de fallas de WebView2 y la configuración ya no puede corromperse."
+      ],
+      "features": {
+        "1": "Se ancla automáticamente a cada ventana del navegador, aunque tengas varias abiertas",
+        "3": "Los inicios de sesión quedan en el panel: Google, cambio de cuenta y ventanas de login",
+        "6": "Atajos de teclado globales e inicio con Windows opcional",
+        "7": "Las descargas van directo a la lista de descargas de tu navegador",
+        "10": "Cada app muestra su ícono real, detectado automáticamente",
+        "15": "Dock en el borde izquierdo, derecho o inferior (superior en modo escritorio), en tres tamaños",
+        "20": "Paneles al instante: se precargan al pasar el mouse, con animación de apertura"
+      }
+    },
+    "de": {
+      "descriptionAppend": [
+        "- Panels öffnen sich fast sofort: Sie werden vorgeladen, sobald du mit der Maus über ihr Symbol fährst, mit Öffnungsanimation (Quick, Fancy oder Off)",
+        "- Anmeldungen bleiben im Panel — „Mit Google fortfahren“, Kontowechsel und Login-Pop-ups funktionieren, ohne die App zu verlassen; Links zu anderen Websites öffnen sich in deinem Browser",
+        "- Downloads aus einem Panel landen direkt in der Downloadliste deines Browsers",
+        "- Wähle die Dock-Größe: Normal, Medium oder Slim",
+        "- Proxy-Unterstützung für Netzwerke, die einen Proxy benötigen"
+      ],
+      "releaseNotes": [
+        "Neu: Panels öffnen sich fast sofort — sie werden vorgeladen, sobald du mit der Maus über ihr Symbol fährst, mit Öffnungsanimation (Quick, Fancy oder Off).",
+        "Neu: Anmeldungen bleiben im Panel — „Mit Google fortfahren“, Kontowechsel und Login-Pop-ups funktionieren, ohne die App zu verlassen.",
+        "Neu: Downloads aus einem Panel landen direkt in der Downloadliste deines Browsers.",
+        "Neu: Dock-Größe — Normal, Medium oder Slim.",
+        "Neu: Proxy-Unterstützung.",
+        "Verbessert: Jede App zeigt ihr echtes Symbol, auch ChatGPT, Notion, Discord und Google Kalender.",
+        "Verbessert: Ausgeblendete Panels brauchen weniger Arbeitsspeicher, ohne Benachrichtigungen oder Ungelesen-Zähler zu verlieren.",
+        "Verbessert: Die Cloud-Synchronisierung behält gerätespezifische Einstellungen auf jedem PC und lädt ausstehende Änderungen beim Beenden hoch.",
+        "Verbessert: Mehr Stabilität — Panels erholen sich von WebView2-Abstürzen, und die Einstellungen können nicht mehr beschädigt werden."
+      ],
+      "features": {
+        "1": "Heftet sich automatisch an jedes Browserfenster, auch an mehrere gleichzeitig",
+        "3": "Anmeldungen bleiben im Panel: Google-Login, Kontowechsel und Login-Pop-ups",
+        "6": "Globale Tastenkürzel und optionaler Start mit Windows",
+        "7": "Downloads landen direkt in der Downloadliste deines Browsers",
+        "10": "Jede App zeigt ihr echtes Symbol, automatisch erkannt",
+        "15": "Dock am linken, rechten oder unteren Rand (oben im Desktop-Modus), in drei Größen",
+        "20": "Panels sofort da: beim Überfahren vorgeladen, mit Öffnungsanimation"
+      }
+    },
+    "fr": {
+      "descriptionAppend": [
+        "- Les panneaux s'ouvrent presque instantanément : ils sont préchargés quand vous survolez leur icône, avec une animation d'ouverture (Quick, Fancy ou Off)",
+        "- Les connexions restent dans le panneau — « Continuer avec Google », le changement de compte et les fenêtres de connexion fonctionnent sans quitter l'application ; les liens vers d'autres sites s'ouvrent dans votre navigateur",
+        "- Les téléchargements d'un panneau arrivent directement dans la liste de téléchargements de votre navigateur",
+        "- Choisissez la taille du dock : Normal, Medium ou Slim",
+        "- Prise en charge des proxys pour les réseaux qui en exigent un"
+      ],
+      "releaseNotes": [
+        "Nouveau : Les panneaux s'ouvrent presque instantanément — ils sont préchargés quand vous survolez leur icône, avec une animation d'ouverture (Quick, Fancy ou Off).",
+        "Nouveau : Les connexions restent dans le panneau — « Continuer avec Google », le changement de compte et les fenêtres de connexion fonctionnent sans quitter l'application.",
+        "Nouveau : Les téléchargements d'un panneau arrivent directement dans la liste de téléchargements de votre navigateur.",
+        "Nouveau : Taille du dock — Normal, Medium ou Slim.",
+        "Nouveau : Prise en charge des proxys.",
+        "Amélioré : Chaque application affiche sa vraie icône, y compris ChatGPT, Notion, Discord et Google Agenda.",
+        "Amélioré : Les panneaux masqués utilisent moins de mémoire sans perdre les notifications ni les compteurs de non-lus.",
+        "Amélioré : La synchronisation cloud conserve les réglages propres à chaque PC et envoie les modifications en attente à la fermeture.",
+        "Amélioré : Plus de stabilité — les panneaux se rétablissent après un plantage de WebView2 et les réglages ne peuvent plus être corrompus."
+      ],
+      "features": {
+        "1": "S'ancre automatiquement à chaque fenêtre du navigateur, même à plusieurs à la fois",
+        "3": "Les connexions restent dans le panneau : Google, changement de compte et fenêtres de connexion",
+        "6": "Raccourcis clavier globaux et démarrage avec Windows en option",
+        "7": "Les téléchargements arrivent directement dans la liste de votre navigateur",
+        "10": "Chaque application affiche sa vraie icône, détectée automatiquement",
+        "15": "Dock sur le bord gauche, droit ou inférieur (supérieur en mode bureau), en trois tailles",
+        "20": "Panneaux instantanés : préchargés au survol, avec une animation d'ouverture"
+      }
+    },
+    "it": {
+      "descriptionAppend": [
+        "- I pannelli si aprono quasi all'istante: vengono precaricati quando passi il mouse sulla loro icona, con animazione di apertura (Quick, Fancy o Off)",
+        "- Gli accessi restano nel pannello — “Continua con Google”, il cambio di account e le finestre di login funzionano senza uscire dall'app; i link ad altri siti si aprono nel tuo browser",
+        "- I download di un pannello finiscono direttamente nell'elenco download del tuo browser",
+        "- Scegli la dimensione del dock: Normal, Medium o Slim",
+        "- Supporto proxy per le reti che lo richiedono"
+      ],
+      "releaseNotes": [
+        "Novità: I pannelli si aprono quasi all'istante — vengono precaricati quando passi il mouse sulla loro icona, con animazione di apertura (Quick, Fancy o Off).",
+        "Novità: Gli accessi restano nel pannello — “Continua con Google”, il cambio di account e le finestre di login funzionano senza uscire dall'app.",
+        "Novità: I download di un pannello finiscono direttamente nell'elenco download del tuo browser.",
+        "Novità: Dimensione del dock — Normal, Medium o Slim.",
+        "Novità: Supporto proxy.",
+        "Migliorato: Ogni app mostra la sua vera icona, inclusi ChatGPT, Notion, Discord e Google Calendar.",
+        "Migliorato: I pannelli nascosti usano meno memoria senza perdere notifiche o contatori dei non letti.",
+        "Migliorato: La sincronizzazione cloud mantiene le impostazioni specifiche di ogni PC e carica le modifiche in sospeso all'uscita.",
+        "Migliorato: Più stabilità — i pannelli si riprendono dai crash di WebView2 e le impostazioni non possono più corrompersi."
+      ],
+      "features": {
+        "1": "Si ancora automaticamente a ogni finestra del browser, anche a più finestre insieme",
+        "3": "Gli accessi restano nel pannello: Google, cambio di account e finestre di login",
+        "6": "Scorciatoie da tastiera globali e avvio con Windows facoltativo",
+        "7": "I download finiscono direttamente nell'elenco del tuo browser",
+        "10": "Ogni app mostra la sua vera icona, rilevata automaticamente",
+        "15": "Dock sul bordo sinistro, destro o inferiore (superiore in modalità desktop), in tre dimensioni",
+        "20": "Pannelli istantanei: precaricati al passaggio del mouse, con animazione di apertura"
+      }
+    },
+    "pt": {
+      "description": [
+        "O SidePanel for Browsers traz de volta o painel lateral que a Microsoft removeu do Edge — e o torna melhor: funciona com qualquer navegador baseado em Chromium definido como padrão (Edge, Chrome, Brave, Opera ou Vivaldi), não apenas com o Edge.",
+        "",
+        "Fixe WhatsApp, Gmail, Notion ou qualquer aplicativo web como um painel nativo ancorado ao seu navegador. Cada painel é executado em sua própria sessão isolada: abra o WhatsApp uma vez e continue conectado no dia seguinte, sem que isso se misture com sua sessão do Gmail ou com a navegação normal.",
+        "",
+        "Prefere que não dependa do navegador? O modo área de trabalho fixa o dock na sua tela — no monitor principal, em um secundário ou em todos, cada um com seu próprio dock independente.",
+        "",
+        "Recursos:",
+        "- Ancora automaticamente em cada janela do navegador e a acompanha se você movê-la ou redimensioná-la",
+        "- Sessão persistente por aplicativo — você não perde o login ao ocultar o painel ou fechar o navegador",
+        "- Suporte para várias janelas do navegador abertas simultaneamente, cada uma com seu próprio painel",
+        "- Pastas para agrupar e organizar seus aplicativos fixados",
+        "- Sincronização na nuvem — conecte seu próprio Google Drive ou OneDrive para manter seus aplicativos, pastas e configurações sincronizados entre vários PCs (suas sessões web nunca são enviadas, apenas sua configuração)",
+        "- Modo Dock — uma barra lateral que se oculta automaticamente, como alternativa ao botão flutuante, na borda esquerda, direita ou inferior (ou superior, no modo área de trabalho)",
+        "- Modo área de trabalho — ancore o dock na sua tela em vez do navegador, em um ou em todos os seus monitores",
+        "- Mova a aba do dock para qualquer ponto da borda, abra o dock ao passar o mouse ou só com clique, ou oculte a aba por completo",
+        "- Arraste e solte para reordenar aplicativos direto do dock ou do menu flutuante — inclusive para dentro e para fora de pastas",
+        "- Edite o nome e a URL de qualquer aplicativo com um clique direito",
+        "- Oculta-se automaticamente durante vídeos em tela cheia, para nunca ficar por cima do que você está assistindo",
+        "- Fixar um painel — impeça que ele se oculte automaticamente ao trocar de janela ou monitor; ideal para continuar vendo um vídeo enquanto trabalha em outro app",
+        "- Tamanho de painel por app — arraste a borda de um painel para dar a ele uma largura própria; o cadeado na barra de título o devolve ao tamanho padrão ou restaura o seu",
+        "- Indicadores de notificações não lidas por aplicativo",
+        "- Atalhos de teclado globais para abrir e fechar painéis sem tocar no mouse",
+        "- Inicialização automática com o Windows (opcional)",
+        "- Modo Lite para reduzir o uso de memória quando você tem muitos aplicativos fixados",
+        "- Interface Material Design 3, com tema claro/escuro e cor de destaque personalizável",
+        "- Detecção automática de ícones (favicons) para cada aplicativo adicionado",
+        "- Os painéis abrem quase instantaneamente: são pré-carregados quando você passa o mouse sobre o ícone, com animação de abertura (Quick, Fancy ou Off)",
+        "- Os logins ficam no painel — “Continuar com o Google”, a troca de conta e as janelas de login funcionam sem sair do app; links para outros sites abrem no seu navegador",
+        "- Os downloads de um painel vão direto para a lista de downloads do seu navegador",
+        "- Escolha o tamanho do dock: Normal, Medium ou Slim",
+        "- Suporte a proxy para redes que exigem um",
+        "",
+        "100% gratuito, com todos os recursos desbloqueados desde o início — sem níveis pagos, sem conta, sem anúncios. Compatível com Windows 10 e 11 (x64), não requer privilégios de administrador."
+      ],
+      "releaseNotes": [
+        "Novo: Os painéis abrem quase instantaneamente — são pré-carregados quando você passa o mouse sobre o ícone, com animação de abertura (Quick, Fancy ou Off).",
+        "Novo: Os logins ficam no painel — “Continuar com o Google”, a troca de conta e as janelas de login funcionam sem sair do app.",
+        "Novo: Os downloads de um painel vão direto para a lista de downloads do seu navegador.",
+        "Novo: Tamanho do dock — Normal, Medium ou Slim.",
+        "Novo: Suporte a proxy.",
+        "Novo: Modo área de trabalho — ancore o dock na sua tela em vez do navegador, em um ou em todos os monitores.",
+        "Novo: Dock em qualquer borda com aba móvel, reordenar apps arrastando e editar o nome e a URL de cada app.",
+        "Melhorado: Cada app mostra seu ícone real, incluindo ChatGPT, Notion, Discord e Google Agenda.",
+        "Melhorado: Painéis ocultos usam menos memória sem perder notificações nem contadores de não lidas.",
+        "Melhorado: A sincronização na nuvem mantém as configurações próprias de cada PC e envia as alterações pendentes ao sair.",
+        "Melhorado: Mais estabilidade — os painéis se recuperam de falhas do WebView2 e as configurações não podem mais ser corrompidas."
+      ],
+      "features": {
+        "1": "Ancora automaticamente em cada janela do navegador, mesmo em várias ao mesmo tempo",
+        "3": "Os logins ficam no painel: Google, troca de conta e janelas de login",
+        "6": "Atalhos de teclado globais e inicialização opcional com o Windows",
+        "7": "Os downloads vão direto para a lista de downloads do seu navegador",
+        "10": "Cada app mostra seu ícone real, detectado automaticamente",
+        "14": "Modo área de trabalho — dock ancorado na tela, em um ou em todos os monitores",
+        "15": "Dock na borda esquerda, direita ou inferior (superior no modo área de trabalho), em três tamanhos",
+        "16": "Arraste e solte para reordenar apps direto do dock ou do menu flutuante",
+        "17": "Edite o nome e a URL de um app quando quiser",
+        "18": "Oculta-se automaticamente durante vídeos em tela cheia",
+        "19": "Aba do dock móvel, abertura só com clique ou aba oculta",
+        "20": "Painéis instantâneos: pré-carregados ao passar o mouse, com animação de abertura"
+      }
+    },
+    "zh": {
+      "descriptionAppend": [
+        "- 面板幾乎立即開啟:將滑鼠移到圖示上時即預先載入,並搭配開啟動畫(Quick、Fancy 或 Off)",
+        "- 登入會留在面板中——「使用 Google 繼續」、切換帳戶和登入彈出視窗都不必離開應用;其他網站的連結會在你的瀏覽器中開啟",
+        "- 面板中的下載會直接出現在瀏覽器的下載清單中",
+        "- 可選擇停駐列大小:Normal、Medium 或 Slim",
+        "- 支援代理伺服器,適用於需要代理的網路"
+      ],
+      "releaseNotes": [
+        "新功能:面板幾乎立即開啟——將滑鼠移到圖示上時即預先載入,並搭配開啟動畫(Quick、Fancy 或 Off)。",
+        "新功能:登入會留在面板中——「使用 Google 繼續」、切換帳戶和登入彈出視窗都不必離開應用。",
+        "新功能:面板中的下載會直接出現在瀏覽器的下載清單中。",
+        "新功能:停駐列大小——Normal、Medium 或 Slim。",
+        "新功能:支援代理伺服器。",
+        "改進:每個應用都會顯示真正的圖示,包括 ChatGPT、Notion、Discord 和 Google 日曆。",
+        "改進:隱藏的面板使用更少記憶體,且不會遺漏通知或未讀數。",
+        "改進:雲端同步會在每台電腦保留其專屬設定,並在結束時上傳待處理的變更。",
+        "改進:更穩定——面板可從 WebView2 當機中復原,設定也不會再損毀。"
+      ],
+      "features": {
+        "1": "自動吸附到每個瀏覽器視窗,同時開啟多個也可以",
+        "3": "登入留在面板中:Google 登入、切換帳戶與登入彈出視窗",
+        "6": "全域鍵盤快速鍵,並可選擇隨 Windows 啟動",
+        "7": "下載直接出現在瀏覽器的下載清單中",
+        "10": "每個應用都顯示真正的圖示,自動偵測",
+        "15": "停駐列可置於左、右或下緣(桌面模式下也可置於上緣),提供三種大小",
+        "20": "面板即開即用:滑鼠移上即預先載入,並有開啟動畫"
+      }
+    },
+    "zh-hans": {
+      "descriptionAppend": [
+        "- 面板几乎立即打开:将鼠标移到图标上时即预加载,并带有打开动画(Quick、Fancy 或 Off)",
+        "- 登录会留在面板中——“使用 Google 继续”、切换账户和登录弹窗都无需离开应用;其他网站的链接会在你的浏览器中打开",
+        "- 面板中的下载会直接出现在浏览器的下载列表中",
+        "- 可选择停靠栏大小:Normal、Medium 或 Slim",
+        "- 支持代理,适用于需要代理的网络"
+      ],
+      "releaseNotes": [
+        "新功能:面板几乎立即打开——将鼠标移到图标上时即预加载,并带有打开动画(Quick、Fancy 或 Off)。",
+        "新功能:登录会留在面板中——“使用 Google 继续”、切换账户和登录弹窗都无需离开应用。",
+        "新功能:面板中的下载会直接出现在浏览器的下载列表中。",
+        "新功能:停靠栏大小——Normal、Medium 或 Slim。",
+        "新功能:支持代理。",
+        "改进:每个应用都会显示真实图标,包括 ChatGPT、Notion、Discord 和 Google 日历。",
+        "改进:隐藏的面板占用更少内存,且不会丢失通知或未读计数。",
+        "改进:云同步会在每台电脑上保留其专属设置,并在退出时上传待处理的更改。",
+        "改进:更稳定——面板可从 WebView2 崩溃中恢复,设置也不会再损坏。"
+      ],
+      "features": {
+        "1": "自动吸附到每个浏览器窗口,同时打开多个也可以",
+        "3": "登录留在面板中:Google 登录、切换账户和登录弹窗",
+        "6": "全局键盘快捷键,并可选择随 Windows 启动",
+        "7": "下载直接出现在浏览器的下载列表中",
+        "10": "每个应用都显示真实图标,自动检测",
+        "15": "停靠栏可置于左、右或下边缘(桌面模式下也可置于上边缘),提供三种大小",
+        "20": "面板即开即用:鼠标移上即预加载,并带有打开动画"
+      }
+    },
+    "ja": {
+      "descriptionAppend": [
+        "・パネルがほぼ瞬時に開きます:アイコンにマウスを合わせると事前に読み込まれ、開くときのアニメーション(Quick、Fancy、Off)も選べます",
+        "・ログインはパネル内で完結:「Google で続行」、アカウントの切り替え、ログイン用ポップアップもアプリを離れずに使えます。他のサイトへのリンクはブラウザで開きます",
+        "・パネルからのダウンロードは、ブラウザのダウンロード一覧に直接表示されます",
+        "・ドックのサイズを選択可能:Normal、Medium、Slim",
+        "・プロキシが必要なネットワーク向けのプロキシ対応"
+      ],
+      "releaseNotes": [
+        "新機能:パネルがほぼ瞬時に開くように——アイコンにマウスを合わせると事前に読み込まれ、開くときのアニメーション(Quick、Fancy、Off)も選べます。",
+        "新機能:ログインがパネル内で完結——「Google で続行」、アカウントの切り替え、ログイン用ポップアップもアプリを離れずに使えます。",
+        "新機能:パネルからのダウンロードがブラウザのダウンロード一覧に直接表示されます。",
+        "新機能:ドックのサイズ——Normal、Medium、Slim。",
+        "新機能:プロキシに対応。",
+        "改善:ChatGPT、Notion、Discord、Google カレンダーを含め、すべてのアプリで本来のアイコンを表示。",
+        "改善:非表示のパネルのメモリ使用量を削減。通知や未読数はそのまま届きます。",
+        "改善:クラウド同期で各 PC 固有の設定を保持し、終了時に保留中の変更をアップロード。",
+        "改善:安定性を向上——WebView2 のクラッシュから自動で復帰し、設定が破損しなくなりました。"
+      ],
+      "features": {
+        "1": "各ブラウザウィンドウに自動的に吸着(複数ウィンドウにも対応)",
+        "3": "ログインはパネル内で完結:Google ログイン、アカウント切り替え、ログイン用ポップアップ",
+        "6": "グローバルキーボードショートカットと Windows 起動時の自動起動(任意)",
+        "7": "ダウンロードはブラウザのダウンロード一覧に直接表示",
+        "10": "各アプリの本来のアイコンを自動検出して表示",
+        "15": "ドックは左・右・下端に配置可能(デスクトップモードでは上端も)、3 つのサイズから選択",
+        "20": "パネルを即座に表示:マウスを合わせると事前読み込み、開くアニメーション付き"
+      }
+    }
+  }
+}

@@ -155,9 +155,40 @@ tiempos `[perf]` (apertura de panel, `SettingsService.Save` > 5 ms, `RebuildApps
 | QP-059 | Aceptado | Baja | [icons] | Apps que redirigen a otro host (ChatGPT) nunca adoptan el ícono de la página |
 | QP-060 | Abierto | Baja | [icons] | `AppHostWindow.LoadIcon` lee el ícono custom en el hilo de UI |
 
+**Publicación 1.0.18** (nombre visible, release de GitHub y entrega a la Store, commits `01df25e`…)
+
+| ID | Estado | Sev. | Área | Título |
+|---|---|---|---|---|
+| QP-061 | Por verificar | Media | [release] | Paquete de la Store armado sin Visual Studio (`store/build-msix.ps1`): sin certificar todavía |
+| QP-062 | Abierto | Baja | [release] | Tag huérfano `v2.0.0` en GitHub, anterior a `v1.0.8` y sin release |
+| QP-063 | Por verificar | Media | [release] | Instalador renombrado a "SidePanel for Browsers": actualización sobre una versión previa sin probar |
+| QP-064 | Abierto | Baja | [tooling] | `graphify` no está disponible en la terminal: el grafo no se actualiza tras los cambios |
+
 ---
 
 ## Entradas abiertas
+
+### QP-061 — Paquete de la Store armado sin Visual Studio: sin certificar todavía
+- **Estado:** Por verificar · **Severidad:** Media · **Área:** [release] · **Origen:** publicación 1.0.18
+- **Dónde:** `store/build-msix.ps1` (reemplaza el build del `.wapproj`, que necesita Visual Studio con empaquetado MSIX, ausente en esta PC).
+- **Síntoma posible:** que la Store rechace el `.appxbundle` o que la app empaquetada se comporte distinto a las versiones armadas por Visual Studio (manifiesto, `resources.pri`, idioma `es-ES`, carpeta `QuickPanel\`). El manifiesto se comparó con uno equivalente, pero el paquete no se pudo instalar localmente porque va sin firmar.
+- **Cómo verificar:** Partner Center marca el paquete como *Validated*, la 1.0.18.0 pasa certificación y, actualizada desde la Store, arranca, conserva settings y sesiones, y el inicio con Windows sigue funcionando.
+
+### QP-062 — Tag huérfano `v2.0.0` en GitHub
+- **Estado:** Abierto · **Severidad:** Baja · **Área:** [release] · **Origen:** publicación 1.0.18
+- **Dónde:** tags del repo `lucasgiusiano/SidePanel-for-Browsers`: `v2.0.0` (20/06/2026, commit `d3ce91b`) es anterior a `v1.0.8` y no tiene release.
+- **Síntoma posible:** ordenar tags por versión lo pone como el más nuevo; un futuro aviso de actualización o script que lo use elegiría mal la versión.
+- **Solución propuesta:** si fue un error, borrarlo (`git push origin :refs/tags/v2.0.0` y `git tag -d v2.0.0`). Lo decide Lucas.
+
+### QP-063 — Instalador renombrado: actualización sobre una versión previa sin probar
+- **Estado:** Por verificar · **Severidad:** Media · **Área:** [release] · **Origen:** publicación 1.0.18
+- **Dónde:** `installer.iss` → `MyAppName` pasó a "SidePanel for Browsers"; `[InstallDelete]` borra los accesos directos `SidePanel for Edge.lnk`. Inno Setup no está instalado localmente: solo se compiló en GitHub Actions.
+- **Cómo verificar:** con la 1.0.12 instalada, correr `QuickPanelSetup.exe` 1.0.18: queda un solo acceso directo (menú Inicio y escritorio) con el nombre nuevo, misma carpeta de instalación, la entrada de "Programas" se llama "SidePanel for Browsers" y el inicio con Windows sigue activo.
+
+### QP-064 — `graphify` no disponible en la terminal
+- **Estado:** Abierto · **Severidad:** Baja · **Área:** [tooling] · **Origen:** sesión del 2026-12-17
+- **Síntoma:** `graphify update .` falla con "command not found", así que `graphify-out/` no refleja los cambios de esta sesión y las consultas de `CLAUDE.md` no funcionan.
+- **Solución propuesta:** instalarlo o sumarlo al PATH de la terminal que usa Claude Code, y regenerar el grafo.
 
 ### QP-001 — Iteración 1 sin prueba en ejecución
 - **Estado:** Por verificar · **Severidad:** Alta · **Área:** todas · **Origen:** iteración 1

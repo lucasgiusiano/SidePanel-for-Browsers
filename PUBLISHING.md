@@ -1,6 +1,21 @@
 # Guía de publicación
 
-## GitHub Releases (recomendado para empezar)
+## Publicar una versión nueva (proceso estándar)
+
+El circuito completo (versión → GitHub Release → paquete de la Store → textos en 9 idiomas →
+Partner Center) está en la skill **`/release`** (`.claude/skills/release/SKILL.md`): pedile a
+Claude "publicá la versión" o escribí `/release [X.Y.Z]`. Usa los scripts de `store/`:
+
+| Script | Qué hace |
+|---|---|
+| `store/bump-version.ps1 -Version X.Y.Z` | Versión en `.csproj`, `installer.iss` y `Package.appxmanifest`. |
+| `store/build-msix.ps1` | `.appxbundle` para la Store sin Visual Studio (SDK de Windows: `makepri` + `makeappx`). |
+| `store/update-listing.ps1` | Aplica `store/listing-X.Y.Z.json` (textos de la versión en 9 idiomas) al CSV exportado de Partner Center, listo para "Importar descripciones". |
+
+Lo único manual: arrastrar el `.appxbundle` (~76 MB) en Partner Center → Paquetes, y confirmar
+"Enviar para certificación".
+
+## GitHub Releases
 
 El workflow `.github/workflows/release.yml` genera el ZIP automáticamente.
 
@@ -40,6 +55,10 @@ Con Visual Studio Community (gratis):
    ```
    (con el namespace `xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"`)
 4. Build → genera `.msixbundle`.
+
+Sin Visual Studio: `store/build-msix.ps1` genera el `.appxbundle` equivalente (mismo manifiesto
+y contenido). Es `.appx`/`.appxbundle` y no `.msix` porque `makeappx` rechaza `.msix` dentro de un
+bundle cuando `MinVersion` apunta a Windows 10 1607.
 
 ### Paso 3 — Assets visuales (obligatorios)
 - Logo 44x44, 150x150, 310x150, 310x310, 71x71

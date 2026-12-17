@@ -29,6 +29,10 @@ BundleArtifacts/
 # Claude Code local config (hardcodes machine-specific absolute paths)
 .claude/*
 !.claude/agents/
+# Skills: solo se versiona la de publicacion (las demas pueden tener rutas de esta PC)
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/release/
 # Hooks: solo se versiona el de los agentes (los demás pueden tener rutas de esta PC)
 !.claude/hooks/
 .claude/hooks/*

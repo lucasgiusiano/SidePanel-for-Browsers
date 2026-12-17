@@ -18,6 +18,16 @@ relevante. Las 5 entradas más recientes van completas; las anteriores se conden
 
 ---
 
+## 2026-12-17 — Publicación 1.0.18 y proceso estándar `/release`
+- **Spec:** sin spec
+- **Commits:** `7936f42` (tag `v1.0.18`), sin commit (scripts, skill y docs de publicación)
+- **Qué cambió:**
+  - GitHub Release `v1.0.18` con instalador, ZIP portable y notas escritas a mano (todo lo nuevo desde `v1.0.12`).
+  - Store: borrador *Submission 9* con las fichas de los 9 idiomas actualizadas por CSV (descripción, notas de la versión y 20 características; portugués puesto al día) y el paquete `1.0.18.0` armado sin Visual Studio, pendiente de que Lucas lo suba y lo envíe a certificación.
+  - Proceso estandarizado en la skill `/release` (D-021): versión → GitHub → paquete → textos → Partner Center.
+- **Piezas nuevas:** `store/bump-version.ps1`, `store/build-msix.ps1`, `store/update-listing.ps1`, `store/listing-1.0.18.json`, `.claude/skills/release/SKILL.md`. `Package.appxmanifest` en 1.0.18.0.
+- **Pendiente:** QP-061 a QP-064; subir el `.appxbundle` y enviar a certificación.
+
 ## 2026-12-17 — Nombre visible "SidePanel for Browsers"
 - **Spec:** sin spec
 - **Commits:** `8276068` (links del repo), `01df25e` (texto visible, instalador y versión 1.0.18)
@@ -60,18 +70,8 @@ relevante. Las 5 entradas más recientes van completas; las anteriores se conden
 - **Piezas nuevas:** `AppWindow/AuthPopupWindow.cs`; `AppHostWindow.OnNewWindowRequested` / `IsAuthUrl`. Sin settings ni claves nuevas.
 - **Pendiente:** QP-053 (prueba manual).
 
-## 2026-11-29 — Preview nítida, switch de precarga y robustez
-- **Spec:** docs/specs/002-lote-preview-y-robustez/
-- **Commits:** `5e697b0`
-- **Qué cambió:**
-  - La preview de apertura se decodifica en píxeles físicos: nítida con escalado (QP-011).
-  - "Precargar paneles" se deshabilita con Lite (QP-025); re-clic en un panel visible funde la preview (QP-026).
-  - `settings.json` y `lastsync.txt` se escriben con temporal + `File.Move` bajo lock; `Load` limpia temporales huérfanos (QP-047).
-  - El entorno de WebView2 se descarta si su navegador muere con falla aunque no haya paneles (QP-020).
-- **Piezas nuevas:** `SettingsService.WriteFileAtomic` / `CleanupStaleTemps`, `SettingsWindow.UpdatePreloadEnabled`, `OverlayManager._proxyAppId`.
-- **Pendiente:** prueba manual (checklist en `tasks.md`); QP-052.
-
 ## Anteriores
+- **Spec 002 (2026-11-29, `5e697b0`)** — Preview nítida con escalado (QP-011), precarga deshabilitada con Lite (QP-025), escritura atómica de `settings.json` (QP-047), entorno de WebView2 descartado si su navegador muere (QP-020). Pendiente: QP-052.
 - **Spec 001 (2026-11-29, `c2a0792`)** — Realtime sube lo pendiente al salir (QP-005), preview cortada al minimizar (QP-022), `history.json` corrupto apartado (QP-014), caché negativa de íconos locales (QP-007). Pendiente: QP-046 a QP-048, QP-050.
 - **Iteración 3 (nov 2026, `705d040`)** — Toast propio, descargas al navegador por rebote en `127.0.0.1`, proxy global con reinicio. Pendiente: QP-029 a QP-045.
 - **Iteración 2 (nov 2026, `eb2f039`…`cd09eb3`)** — Precalentamiento de WebView2, precarga al pasar el mouse (`PreloadPanels`), fundido de la preview. Pendiente: QP-018 a QP-028; D-016.

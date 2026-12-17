@@ -33,6 +33,7 @@ un agente queda `Pendiente` hasta que Lucas lo confirme.
 | D-018 | Vigente | Un solo clasificador de links: dominio base o login → panel |
 | D-019 | Vigente | Ícono declarado por la página cuando el host no tiene `favicon.ico` propio |
 | D-020 | Vigente | Nombre visible "SidePanel for Browsers", nombre interno QuickPanel |
+| D-021 | Vigente | Publicación estándar con la skill `/release` (GitHub + Store) |
 
 ## Decisiones
 
@@ -138,3 +139,10 @@ un agente queda `Pendiente` hasta que Lucas lo confirme.
 - **Por qué:** cambiar rutas e identificadores haría perder configuración, sesiones de WebView2 y sync a los usuarios, y rompería el inicio automático y la actualización del instalador, sin beneficio visible.
 - **Descartado:** renombrar namespaces, proyecto y `.exe`; migrar `%AppData%\QuickPanel`.
 - **Consecuencia:** la política de privacidad de la landing sigue citando `%AppData%\QuickPanel`, que es la carpeta real.
+
+### D-021 — Publicación estándar con la skill `/release` (GitHub + Store)
+- **Estado:** Vigente · **Fecha:** 2026-12-17
+- **Decisión (Lucas):** cada versión se publica en los dos canales con un solo pedido ("publicá la versión" o `/release [X.Y.Z]`), siguiendo `.claude/skills/release/SKILL.md` y los scripts de `store/`. Los textos de la Store de cada versión se guardan en `store/listing-X.Y.Z.json` y se cargan por exportar/importar CSV, nunca idioma por idioma.
+- **Por qué:** el circuito tiene muchos pasos fáciles de olvidar (versión en tres archivos, notas, 9 idiomas, límites de la Store) y no hay Visual Studio con empaquetado MSIX en esta PC.
+- **Cómo:** el paquete se arma con `store/build-msix.ps1` (SDK de Windows); Partner Center se opera en una pestaña en segundo plano sin capturas; Lucas sube el `.appxbundle` a mano (la herramienta del navegador sube hasta 10 MB) y confirma el envío a certificación.
+- **Descartado:** instalar Visual Studio solo para empaquetar; editar las fichas campo por campo; publicar a la Store sin confirmación de Lucas.

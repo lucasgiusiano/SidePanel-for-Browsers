@@ -86,3 +86,4 @@ identificadores siguen llamándose QuickPanel y no se renombran.
 - Proceso de cambios (especificar → planificar → tareas → implementar → cerrar): [specs/README.md](specs/README.md).
 - Agentes: `orquestador` (Opus, diagnostica, planifica, mantiene `docs/`), `implementador` (Sonnet, escribe código), `revisor` (Opus, revisa). Definidos en `.claude/agents/`.
 - Lucas commitea con GitHub Desktop; los agentes no hacen commit ni push.
+- Publicar una versión (GitHub + Store): skill `/release` (`.claude/skills/release/SKILL.md`) con los scripts de `store/` (D-021). Textos de la Store por versión en `store/listing-X.Y.Z.json`.
