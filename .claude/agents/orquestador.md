@@ -1,7 +1,7 @@
 ---
 name: orquestador
 description: Diagnostica y planifica cambios en QuickPanel (dónde y cómo implementarlos), mantiene la memoria del proyecto en docs/, delega la escritura de código al agente implementador, encarga la revisión al agente revisor y cierra cada tarea. Se usa como agente principal con `claude --agent orquestador` o con la clave agent de la configuración.
-tools: Agent(implementador, revisor), Read, Glob, Grep, Bash, Edit, Write
+tools: Agent(implementador, revisor), Read, Glob, Grep, Bash, Edit, Write, ToolSearch, mcp__claude-in-chrome
 disallowedTools: NotebookEdit
 model: opus
 effort: high

@@ -18,6 +18,16 @@ relevante. Las 5 entradas más recientes van completas; las anteriores se conden
 
 ---
 
+## 2026-12-23 — Imágenes de la ficha de la Store rehechas con Windows 11 (QP-061)
+- **Spec:** sin spec
+- **Commits:** sin commit
+- **Qué cambió:**
+  - La *Submission 9* (1.0.18.0) había vuelto con "Attention needed" por la política 10.1.1.3: los 2 primeros mockups de capturas tenían el marco de ventana de macOS (botones rojo, amarillo y verde) y el arte de superhéroe 16:9, ventanas con los tres puntos a la izquierda. Los 9 idiomas usaban las mismas imágenes.
+  - Se rehicieron como ilustraciones de Windows 11 (Edge oscuro, controles de ventana a la derecha, barra de tareas, contenido ficticio "Contoso" en inglés, íconos genéricos sin marcas de terceros) y se reemplazaron en su lugar en los 9 idiomas. Las 4 capturas reales y los logos no se tocaron: cada idioma queda con 6 capturas.
+  - Reenviada a certificación el 2026-12-23 sin tocar el paquete.
+- **Piezas nuevas:** `docs/store/mockups-win11/` (`mock.html` como fuente, y `dock.png`, `panel.png` y `hero.png` en 3840×2160). Se regeneran con Edge headless: `msedge --headless=new --force-device-scale-factor=2 --window-size=1920,1080 --screenshot=<salida> "file:///…/mock.html?mode=dock|panel|hero"`.
+- **Pendiente:** resultado de la certificación (QP-061).
+
 ## 2026-12-17 — Publicación 1.0.18 y proceso estándar `/release`
 - **Spec:** sin spec
 - **Commits:** `7936f42` (tag `v1.0.18`), `6b15f03` (scripts, skill y docs de publicación)
@@ -60,17 +70,8 @@ relevante. Las 5 entradas más recientes van completas; las anteriores se conden
 - **Piezas nuevas:** `Core/LinkClassifier.cs` (`RegistrableDomain`, `IsAuthUrl`, `IsInternal`); se quitaron `IsSameApp`, `RootDomain`, `IsAuthUrl` y `AuthHosts` de `AppHostWindow`. Sin settings ni claves nuevas.
 - **Pendiente:** prueba manual (checklist en `tasks.md`); QP-054 a QP-056.
 
-## 2026-12-05 — Los logins en ventana nueva quedan en el panel
-- **Spec:** sin spec
-- **Commits:** `c7c713b`
-- **Qué cambió:**
-  - `NewWindowRequested` ya no manda todo al navegador: un link `_blank` a un proveedor de login (`AuthHosts`) se navega en el panel ("Acceder" de Calendar, "Agregar otra cuenta" de Gmail).
-  - Un `window.open` con tamaño (popup OAuth) de la app, de un login o en blanco se abre en una ventana de QuickPanel con el mismo perfil, para conservar `window.opener`; se cierra con `window.close()`.
-  - `AuthHosts` compara por dominio exacto o subdominio (antes `EndsWith` aceptaba, por ejemplo, `notfacebook.com`).
-- **Piezas nuevas:** `AppWindow/AuthPopupWindow.cs`; `AppHostWindow.OnNewWindowRequested` / `IsAuthUrl`. Sin settings ni claves nuevas.
-- **Pendiente:** QP-053 (prueba manual).
-
 ## Anteriores
+- **Logins en ventana nueva (2026-12-05, `c7c713b`)** — Links `_blank` a proveedores de login quedan en el panel; popups OAuth en `AuthPopupWindow` con el mismo perfil; `AuthHosts` compara por dominio exacto o subdominio. Pendiente: QP-053.
 - **Spec 002 (2026-11-29, `5e697b0`)** — Preview nítida con escalado (QP-011), precarga deshabilitada con Lite (QP-025), escritura atómica de `settings.json` (QP-047), entorno de WebView2 descartado si su navegador muere (QP-020). Pendiente: QP-052.
 - **Spec 001 (2026-11-29, `c2a0792`)** — Realtime sube lo pendiente al salir (QP-005), preview cortada al minimizar (QP-022), `history.json` corrupto apartado (QP-014), caché negativa de íconos locales (QP-007). Pendiente: QP-046 a QP-048, QP-050.
 - **Iteración 3 (nov 2026, `705d040`)** — Toast propio, descargas al navegador por rebote en `127.0.0.1`, proxy global con reinicio. Pendiente: QP-029 a QP-045.

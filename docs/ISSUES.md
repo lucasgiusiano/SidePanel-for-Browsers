@@ -159,7 +159,7 @@ tiempos `[perf]` (apertura de panel, `SettingsService.Save` > 5 ms, `RebuildApps
 
 | ID | Estado | Sev. | Área | Título |
 |---|---|---|---|---|
-| QP-061 | Por verificar | Media | [release] | Paquete de la Store armado sin Visual Studio (`store/build-msix.ps1`): aceptado, en certificación |
+| QP-061 | Por verificar | Media | [release] | Paquete de la Store armado sin Visual Studio (`store/build-msix.ps1`): aceptado; imágenes de la ficha rehechas (10.1.1.3) y reenviado a certificación el 2026-12-23 |
 | QP-062 | Abierto | Baja | [release] | Tag huérfano `v2.0.0` en GitHub, anterior a `v1.0.8` y sin release |
 | QP-063 | Por verificar | Media | [release] | Instalador renombrado a "SidePanel for Browsers": actualización sobre una versión previa sin probar |
 | QP-064 | Abierto | Baja | [tooling] | `graphify` no está disponible en la terminal: el grafo no se actualiza tras los cambios |
@@ -173,6 +173,8 @@ tiempos `[perf]` (apertura de panel, `SettingsService.Save` > 5 ms, `RebuildApps
 - **Dónde:** `store/build-msix.ps1` (reemplaza el build del `.wapproj`, que necesita Visual Studio con empaquetado MSIX, ausente en esta PC).
 - **Síntoma posible:** que la Store rechace el `.appxbundle` o que la app empaquetada se comporte distinto a las versiones armadas por Visual Studio (manifiesto, `resources.pri`, idioma `es-ES`, carpeta `QuickPanel\`). El manifiesto se comparó con uno equivalente, pero el paquete no se pudo instalar localmente porque va sin firmar.
 - **Avance (2026-12-17):** Partner Center aceptó el `.appxbundle` y la *Submission 9* entró en certificación. Falta el resultado.
+- **Avance (2026-12-21):** la *Submission 9* volvió con "Attention needed" por la política 10.1.1.3 *Inaccurate Representation*: "las imágenes de la ficha muestran UI o dispositivos que no son de Windows". El rechazo es solo de metadatos (capturas de la ficha); el reporte no objeta el paquete. Hay que reemplazar las capturas en Partner Center y reenviar.
+- **Avance (2026-12-23):** se encontraron las imágenes que incumplían. Eran las mismas en los 9 idiomas: 2 mockups de capturas con el marco de ventana de macOS (botones rojo, amarillo y verde) y el arte de superhéroe 16:9, con ventanas de tres puntos a la izquierda. Se reemplazaron en su lugar, en los 9 idiomas, por ilustraciones de Windows 11 (`docs/store/mockups-win11/`); las 4 capturas reales y los logos quedaron igual. Se reenvió la *Submission 9* a certificación el 2026-12-23 sin tocar el paquete. Falta el resultado. Si vuelve a objetarse alguna imagen, la alternativa más segura es reemplazar las ilustraciones por capturas reales del panel abierto y del modo escritorio.
 - **Cómo verificar:** la 1.0.18.0 pasa certificación y, actualizada desde la Store, arranca, conserva settings y sesiones, y el inicio con Windows sigue funcionando.
 
 ### QP-062 — Tag huérfano `v2.0.0` en GitHub

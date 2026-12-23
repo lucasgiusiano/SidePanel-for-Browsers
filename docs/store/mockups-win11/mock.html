@@ -1,0 +1,143 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.fi{font-family:"Segoe Fluent Icons";font-style:normal;line-height:1}
+#wall{position:absolute;inset:0;background:
+ radial-gradient(ellipse 60% 70% at 62% 58%,rgba(64,156,255,.85),rgba(30,90,220,.35) 45%,transparent 70%),
+ radial-gradient(ellipse 45% 55% at 40% 70%,rgba(120,80,255,.45),transparent 70%),
+ radial-gradient(ellipse 50% 40% at 80% 20%,rgba(0,200,255,.35),transparent 70%),
+ linear-gradient(160deg,#071533 0%,#0b2a6b 55%,#06132e 100%)}
+/* barra de tareas Windows 11 */
+#tb{position:absolute;left:0;right:0;bottom:0;height:48px;background:rgba(28,28,30,.86);backdrop-filter:blur(30px);border-top:1px solid rgba(255,255,255,.08);color:#fff}
+#tb .c{position:absolute;left:50%;transform:translateX(-50%);top:4px;display:flex;gap:4px}
+#tb .b{width:40px;height:40px;border-radius:4px;display:flex;align-items:center;justify-content:center;position:relative}
+#tb .b.on{background:rgba(255,255,255,.07)}
+#tb .b.on:after{content:"";position:absolute;bottom:2px;width:16px;height:3px;border-radius:2px;background:#4cc2ff}
+#tb .b.run:after{content:"";position:absolute;bottom:2px;width:6px;height:3px;border-radius:2px;background:#9a9a9a}
+.start{display:grid;grid-template-columns:10px 10px;gap:2px}.start i{width:10px;height:10px;background:linear-gradient(135deg,#5ec4ff,#1a7ef2)}
+.search{width:200px!important;height:32px!important;margin:4px 6px;border-radius:16px!important;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);justify-content:flex-start!important;padding-left:12px;gap:10px;font-size:13px;color:#cfcfcf}
+#tb .r{position:absolute;right:12px;top:0;height:48px;display:flex;align-items:center;gap:14px;font-size:12px}
+#tb .r .t{text-align:right;line-height:16px}
+/* ventana de Edge */
+.win{position:absolute;border-radius:8px;overflow:hidden;background:#2b2b2b;box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.09)}
+.tabs{height:40px;background:#1c1c1c;display:flex;align-items:flex-end;padding-left:8px;color:#e6e6e6;font-size:12px;position:relative}
+.tab{height:32px;width:240px;border-radius:8px 8px 0 0;display:flex;align-items:center;gap:8px;padding:0 10px;margin-right:2px}
+.tab.a{background:#2e2e2e}.tab .x{margin-left:auto;font-size:9px;color:#bbb}
+.fav{width:16px;height:16px;border-radius:4px;flex:none}
+.cap{position:absolute;right:0;top:0;display:flex}.cap span{width:46px;height:40px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff}
+.tool{height:44px;background:#2e2e2e;display:flex;align-items:center;padding:0 10px;gap:6px;color:#d6d6d6;border-bottom:1px solid #3a3a3a}
+.tool .ib{width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:15px;border-radius:4px}
+.addr{flex:1;height:32px;border-radius:16px;background:#1f1f1f;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:13px;color:#e8e8e8;margin:0 8px}
+.addr .dim{color:#9a9a9a}
+.page{position:absolute;left:0;top:84px;bottom:0;background:#f6f7f9;color:#1b1b1f;overflow:hidden}
+/* página: tablero de proyecto */
+.ph{height:56px;background:#fff;border-bottom:1px solid #e4e6ea;display:flex;align-items:center;padding:0 28px;gap:14px;font-weight:600;font-size:16px}
+.logo{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#7b61ff,#4b8bff)}
+.nav{display:flex;gap:22px;font-weight:400;font-size:14px;color:#5a5f6b;margin-left:28px}.nav b{color:#1b1b1f;font-weight:600}
+.av{width:30px;height:30px;border-radius:50%;margin-left:auto;background:linear-gradient(135deg,#f5a623,#f76b1c)}
+.ttl{padding:24px 28px 8px;font-size:24px;font-weight:600}.sub{padding:0 28px 18px;color:#6a6f7a;font-size:14px}
+.cols{display:flex;gap:18px;padding:0 28px}
+.col{flex:1;background:#eceef2;border-radius:10px;padding:12px}
+.col h4{font-size:13px;color:#4a4f5a;margin-bottom:10px;display:flex;justify-content:space-between}
+.card{background:#fff;border-radius:8px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.06);font-size:13.5px;line-height:19px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;margin-top:8px;margin-right:6px}
+.t1{background:#e7f0ff;color:#2463d6}.t2{background:#fff1e0;color:#b45f00}.t3{background:#e6f6ec;color:#1d7a43}.t4{background:#f3e8ff;color:#7a3bd1}
+.mini{display:flex;align-items:center;gap:6px;margin-top:10px;color:#80858f;font-size:12px}.mini i{width:20px;height:20px;border-radius:50%;display:inline-block}
+/* dock de SidePanel */
+.dock{position:absolute;right:6px;top:92px;bottom:8px;width:52px;background:#202020;border-radius:26px;display:flex;flex-direction:column;align-items:center;padding-top:10px;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.06)}
+.dock .d{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.dock .tg{background:#6a6a6a;color:#fff;font-size:15px}.dock .pl{background:#3a3a3a;color:#ddd;font-size:13px}
+.dock .ap{background:#fff}
+.dock .ap.sel:before{content:"";position:absolute;left:-9px;width:3px;height:18px;border-radius:2px;background:#4cc2ff}
+.dock .sep{width:24px;height:1px;background:#444;flex:none}
+.dock .gear{margin-top:auto;margin-bottom:12px;color:#cfcfcf;font-size:16px}
+.badge{position:absolute;top:-3px;right:-4px;min-width:16px;height:16px;border-radius:8px;background:#e53935;color:#fff;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid #202020}
+.ic{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+/* panel */
+.panel{position:absolute;right:66px;top:92px;bottom:8px;width:470px;background:#1f1f1f;border-radius:8px;overflow:hidden;box-shadow:0 18px 48px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.1);color:#eaeaea;display:flex;flex-direction:column}
+.pbar{height:40px;display:flex;align-items:center;gap:10px;padding:0 6px 0 12px;background:#262626;font-size:13px;border-bottom:1px solid #333}
+.pbar .sp{margin-left:auto;display:flex}.pbar .sp span{width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#cfcfcf}
+.chat{flex:1;display:flex;flex-direction:column;background:#111b21}
+.ch{height:58px;background:#1d272d;display:flex;align-items:center;gap:12px;padding:0 16px;font-size:15px}
+.ch small{display:block;font-size:12px;color:#8ea1ab}
+.msgs{flex:1;padding:18px 16px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:19px}
+.m{max-width:78%;padding:7px 10px 18px;border-radius:8px;position:relative}
+.m .h{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:rgba(255,255,255,.55)}
+.in{background:#202c33;align-self:flex-start}.out{background:#005c4b;align-self:flex-end}
+.day{align-self:center;font-size:12px;background:#1d272d;color:#8ea1ab;padding:4px 10px;border-radius:6px;margin-bottom:4px}
+.comp{height:60px;background:#1d272d;display:flex;align-items:center;gap:12px;padding:0 14px;color:#8ea1ab}
+.comp .box{flex:1;height:40px;border-radius:8px;background:#2a3942;display:flex;align-items:center;padding:0 14px;font-size:14px}
+</style></head><body>
+<div id="wall"></div>
+<div id="stage"></div>
+<div id="tb">
+ <div class="c">
+  <div class="b"><div class="start"><i></i><i></i><i></i><i></i></div></div>
+  <div class="b search"><span class="fi">&#xE721;</span>Search</div>
+  <div class="b"><span class="fi" style="font-size:18px">&#xE7C4;</span></div>
+  <div class="b run"><div style="width:24px;height:20px;border-radius:3px;background:linear-gradient(#ffd25e,#f2a900);position:relative"><div style="position:absolute;top:-3px;left:0;width:11px;height:5px;border-radius:2px 2px 0 0;background:#e9a200"></div></div></div>
+  <div class="b on"><div style="width:24px;height:24px;border-radius:50%;background:conic-gradient(from 200deg,#35c1f1,#1b8fd8,#36d17c,#35c1f1)"></div></div>
+  <div class="b run"><div style="width:22px;height:22px;border-radius:5px;background:linear-gradient(135deg,#7b61ff,#4b8bff)"></div></div>
+  <div class="b"><div style="width:22px;height:22px;border-radius:5px;background:#2b2b2b;border:1px solid #555;display:flex;align-items:center;justify-content:center;font-size:12px" class="fi">&#xE713;</div></div>
+ </div>
+ <div class="r"><span class="fi" style="font-size:12px">&#xE70E;</span><span class="fi" style="font-size:15px">&#xE701;</span><span class="fi" style="font-size:15px">&#xE767;</span><span class="fi" style="font-size:15px">&#xE83F;</span><div class="t">10:24 AM<br>12/23/2026</div></div>
+</div>
+<script>
+const mode=new URLSearchParams(location.search).get('mode')||'dock';
+const apps=[
+ ['#0f7bff','&#xE715;'],      // correo
+ ['#25b05a','&#xE8BD;',3],    // chat (badge)
+ ['#e8344e','&#xE768;'],      // música
+ ['#f2b400','&#xE70B;'],      // notas
+ ['#2f6fe4','&#xE787;'],      // calendario
+ ['linear-gradient(135deg,#8a5cff,#28b8ff)','&#xE945;'], // asistente IA
+ ['#0b9d8f','&#xE8C1;'],      // traductor
+];
+function dock(sel){let h='<div class="dock"><div class="d tg fi">&#xE8A0;</div><div class="d pl fi">&#xE710;</div><div class="sep"></div>';
+ apps.forEach((a,i)=>{h+=`<div class="d ap${i===sel?' sel':''}"><div class="ic fi" style="background:${a[0]}">${a[1]}</div>${a[2]?`<div class="badge">${a[2]}</div>`:''}</div>`});
+ return h+'<div class="sep" style="margin-top:auto"></div><div class="d gear fi" style="margin-top:0">&#xE713;</div></div>'}
+function board(){return `<div class="ph"><div class="logo"></div>Contoso Projects<div class="nav"><b>Boards</b><span>Timeline</span><span>Docs</span><span>Reports</span></div><div class="av"></div></div>
+<div class="ttl">Product launch · Q1</div><div class="sub">24 tasks · Updated 5 minutes ago</div><div class="cols">
+<div class="col"><h4>To do <span>6</span></h4>
+ <div class="card">Finalize pricing page copy<br><span class="tag t1">Marketing</span><div class="mini"><i style="background:#f5a623"></i>Jan 12</div></div>
+ <div class="card">Record onboarding walkthrough video<br><span class="tag t4">Content</span><div class="mini"><i style="background:#7b61ff"></i>Jan 15</div></div>
+ <div class="card">Localize release notes (9 languages)<br><span class="tag t2">Docs</span><div class="mini"><i style="background:#26a69a"></i>Jan 18</div></div></div>
+<div class="col"><h4>In progress <span>4</span></h4>
+ <div class="card">Customer interviews – round 2<br><span class="tag t3">Research</span><div class="mini"><i style="background:#ef5350"></i>Jan 9</div></div>
+ <div class="card">Update help center screenshots<br><span class="tag t2">Docs</span><div class="mini"><i style="background:#42a5f5"></i>Jan 10</div></div>
+ <div class="card">Launch email sequence<br><span class="tag t1">Marketing</span><span class="tag t4">Email</span><div class="mini"><i style="background:#f5a623"></i>Jan 11</div></div></div>
+<div class="col"><h4>Review <span>3</span></h4>
+ <div class="card">Press kit and brand assets<br><span class="tag t4">Design</span><div class="mini"><i style="background:#ab47bc"></i>Jan 8</div></div>
+ <div class="card">Partner announcement draft<br><span class="tag t1">Marketing</span><div class="mini"><i style="background:#66bb6a"></i>Jan 8</div></div></div>
+<div class="col"><h4>Done <span>11</span></h4>
+ <div class="card">Beta feedback summary<br><span class="tag t3">Research</span><div class="mini"><i style="background:#ef5350"></i>Dec 20</div></div>
+ <div class="card">Landing page redesign<br><span class="tag t4">Design</span><div class="mini"><i style="background:#ab47bc"></i>Dec 18</div></div>
+ <div class="card">Analytics dashboard setup<br><span class="tag t2">Data</span><div class="mini"><i style="background:#42a5f5"></i>Dec 16</div></div></div></div>`}
+function panel(){return `<div class="panel"><div class="pbar"><div class="ic fi" style="background:#25b05a;width:18px;height:18px;font-size:10px;border-radius:5px">&#xE8BD;</div>Chat<div class="sp"><span class="fi">&#xE72C;</span><span class="fi">&#xE718;</span><span class="fi">&#xE8A7;</span><span class="fi">&#xE8BB;</span></div></div>
+<div class="chat"><div class="ch"><div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#66bb6a,#26a69a)"></div><div>Design team<small>Anna, Marco, Yuki, you</small></div><span class="fi" style="margin-left:auto;color:#8ea1ab">&#xE721;</span></div>
+<div class="msgs"><div class="day">TODAY</div>
+<div class="m in"><b style="color:#53bdeb;font-size:12.5px">Anna</b><br>Morning! Can someone review the new pricing page before lunch?<span class="h">9:41</span></div>
+<div class="m in"><b style="color:#f5a623;font-size:12.5px">Marco</b><br>On it. I left a couple of comments on the hero copy 👍<span class="h">9:48</span></div>
+<div class="m out">Thanks! I'm checking it right now without leaving the board 🙌<span class="h">10:02</span></div>
+<div class="m in"><b style="color:#c48bff;font-size:12.5px">Yuki</b><br>Screenshots for the help center are uploaded to the shared folder.<span class="h">10:15</span></div>
+<div class="m out">Perfect, moving the card to Review.<span class="h">10:21</span></div>
+<div class="m in"><b style="color:#53bdeb;font-size:12.5px">Anna</b><br>Great work, everyone. Launch sync at 3 PM<span class="h">10:23</span></div></div>
+<div class="comp"><span class="fi" style="font-size:18px">&#xE76E;</span><div class="box">Type a message</div><span class="fi" style="font-size:18px">&#xE720;</span></div></div></div>`}
+function edge(x,y,w,h,withPanel){return `<div class="win" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">
+<div class="tabs"><span class="fi" style="font-size:14px;margin:0 10px 11px 4px;color:#cfcfcf">&#xE8A9;</span>
+<div class="tab a"><div class="fav" style="background:linear-gradient(135deg,#7b61ff,#4b8bff)"></div>Product launch · Contoso Projects<span class="x fi">&#xE8BB;</span></div>
+<div class="tab"><div class="fav" style="background:#0f7bff"></div>Inbox – Mail<span class="x fi">&#xE8BB;</span></div>
+<span class="fi" style="font-size:12px;margin:0 0 11px 10px;color:#cfcfcf">&#xE710;</span>
+<div class="cap"><span class="fi">&#xE921;</span><span class="fi">&#xE923;</span><span class="fi">&#xE8BB;</span></div></div>
+<div class="tool"><span class="ib fi">&#xE72B;</span><span class="ib fi" style="color:#777">&#xE72A;</span><span class="ib fi">&#xE72C;</span>
+<div class="addr"><span class="fi" style="font-size:12px">&#xE72E;</span><span>contoso.com<span class="dim">/projects/launch-q1/board</span></span><span class="fi" style="margin-left:auto;font-size:14px;color:#bbb">&#xE734;</span></div>
+<span class="ib fi">&#xEA86;</span><span class="ib fi">&#xE728;</span><span class="ib"><div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#f5a623,#f76b1c)"></div></span><span class="ib fi">&#xE712;</span></div>
+<div class="page" style="right:64px">${board()}</div>
+<div style="position:absolute;right:0;top:84px;bottom:0;width:64px;background:#f6f7f9"></div>
+${withPanel?panel():''}${dock(withPanel?1:-1)}</div>`}
+const st=document.getElementById('stage');
+if(mode==='dock')st.innerHTML=edge(64,28,1792,990,false);
+if(mode==='panel')st.innerHTML=edge(64,28,1792,990,true);
+if(mode==='hero'){document.getElementById('tb').style.display='none';
+ st.innerHTML=`<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform:translate(400px,110px);transform-origin:0 0">${edge(0,0,1460,880,true)}</div>`;}
+</script></body></html>
