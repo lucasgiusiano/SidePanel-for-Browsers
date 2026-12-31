@@ -5,7 +5,7 @@
 #define MyAppName "SidePanel for Browsers"
 ; Nombre visible anterior: sus accesos directos se borran al actualizar ([InstallDelete]).
 #define OldAppName "SidePanel for Edge"
-#define MyAppVersion "1.0.18"
+#define MyAppVersion "1.0.19"
 #define MyAppPublisher "Lucas Giusiano"
 #define MyAppExeName "QuickPanel.exe"
 ; Carpeta generada por: dotnet publish -c Release -r win-x64 --self-contained true -o publish
