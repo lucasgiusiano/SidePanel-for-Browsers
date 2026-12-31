@@ -172,6 +172,15 @@ tiempos `[perf]` (apertura de panel, `SettingsService.Save` > 5 ms, `RebuildApps
 | QP-066 | Por verificar | Baja | [dock] | Deslizamiento del panel moviendo la ventana cuadro a cuadro: fluidez sin medir |
 | QP-067 | Abierto | Baja | [i18n] | Traducciones de `Settings_HideDockWithPanel*` sin revisar |
 
+**Spec 006** (`006-ventana-de-novedades`)
+
+| ID | Estado | Sev. | Área | Título |
+|---|---|---|---|---|
+| QP-068 | Por verificar | Media | [arranque] | Ventana de novedades (spec 006): sin prueba en ejecución |
+| QP-069 | Aceptado | Baja | [arranque] | Bajar de versión y volver a subir muestra otra vez las novedades |
+| QP-070 | Abierto | Baja | [settings] | "Activar" en novedades no refresca el switch si Configuración está abierta |
+| QP-071 | Aceptado | Baja | [arranque] | El pedido de reseña se pierde si la app se cierra antes de los 45 s |
+
 ---
 
 ## Entradas abiertas
@@ -465,9 +474,31 @@ tiempos `[perf]` (apertura de panel, `SettingsService.Save` > 5 ms, `RebuildApps
 - **Dónde:** `Services/Translations.cs` → `Settings_HideDockWithPanel`, `Settings_HideDockWithPanelDesc` (los 9 idiomas, escritos sin revisión de un hablante nativo).
 - **Cómo verificar:** revisar los textos en Configuración → Dock en cada idioma.
 
+### QP-068 — Ventana de novedades (spec 006): sin prueba en ejecución
+- **Estado:** Por verificar · **Severidad:** Media · **Área:** [arranque] · **Origen:** spec 006
+- **Dónde:** `Services/ReviewPromptService.cs` (`CheckOnStartup`, `ShowWhatsNewNow`), `Services/WhatsNew.cs`, `Settings/WhatsNewWindow.xaml(.cs)`.
+- **Riesgos a mirar:** alto de la ventana con `SizeToContent` y fila `*` (una tarjeta y muchas); que en la PC de Lucas no aparezca (`QUICKPANEL_DEV`, requiere proceso nuevo tras `setx`).
+- **Cómo verificar:** checklist de `docs/specs/006-ventana-de-novedades/tasks.md`.
+
+### QP-070 — "Activar" en novedades no refresca el switch si Configuración está abierta
+- **Estado:** Abierto · **Severidad:** Baja · **Área:** [settings] · **Origen:** revisión de la spec 006
+- **Dónde:** `Settings/SettingsWindow.xaml.cs` (carga de `ChkHideWithPanel`; no escucha `SettingsService.Changed`).
+- **Síntoma:** con Configuración abierta, activar desde la ventana de novedades deja el switch apagado a la vista hasta reabrir Configuración. El valor guardado es correcto; si el usuario toca el switch, lo apaga.
+- **Solución propuesta:** refrescar los switches de la sección Dock ante `SettingsService.Changed`.
+
 ---
 
 ## Aceptados (conocidos, sin arreglo previsto)
+
+### QP-069 — Bajar de versión y volver a subir muestra otra vez las novedades
+- **Estado:** Aceptado · **Severidad:** Baja · **Área:** [arranque] · **Origen:** revisión de la spec 006
+- **Dónde:** `Services/ReviewPromptService.cs` → `CheckOnStartup` (guarda la última versión vista, no la mayor).
+- **Por qué se acepta:** caso raro (1.0.19 → 1.0.18 → 1.0.19); se arreglaría guardando `MaxSeenVersion`.
+
+### QP-071 — El pedido de reseña se pierde si la app se cierra antes de los 45 s
+- **Estado:** Aceptado · **Severidad:** Baja · **Área:** [arranque] · **Origen:** revisión de la spec 006 (comportamiento previo)
+- **Dónde:** `Services/ReviewPromptService.cs` → `CheckOnStartup` (`LastSeenVersion` / `ReviewPending` se guardan antes de mostrar la reseña).
+- **Por qué se acepta:** ya pasaba antes; perder un pedido de reseña no afecta al usuario.
 
 - **QP-058 [icons] El ícono adoptado de la página queda fijo en disco y no se revierte.** `IconCache.AdoptCore` lo guarda bajo la key de la app; `OfferPageIcon` lo actualiza como mucho una vez por sesión y no lo revierte si el sitio empieza a servir `favicon.ico` propio. En Calendar muestra la fecha del primer panel de la sesión. Se acepta (D-019); si molesta, borrar `%AppData%\QuickPanel\IconCache`.
 - **QP-059 [icons] Apps que redirigen a otro host nunca adoptan el ícono de la página.** El filtro de `FaviconChanged` exige el host exacto de la app (para no tomar íconos de logins o páginas de marketing); `chat.openai.com` redirige a `chatgpt.com`. Dependen de DuckDuckGo / s2, que hoy dan bien. Se acepta; el usuario puede corregir la URL de la app.

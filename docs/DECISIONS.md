@@ -35,6 +35,7 @@ un agente queda `Pendiente` hasta que Lucas lo confirme.
 | D-020 | Vigente | Nombre visible "SidePanel for Browsers", nombre interno QuickPanel |
 | D-021 | Vigente | Publicación estándar con la skill `/release` (GitHub + Store) |
 | D-022 | Vigente | El dock se oculta con un panel abierto (opcional); Material queda fuera |
+| D-023 | Vigente | Ventana de novedades una vez por versión al actualizar |
 
 ## Decisiones
 
@@ -153,3 +154,10 @@ un agente queda `Pendiente` hasta que Lucas lo confirme.
 - **Decisión (Lucas):** switch `HideDockWithPanel` (apagado por defecto). Con un panel abierto, el dock se colapsa al alejar el cursor y el panel se corre hasta quedar a una separación fija del borde; al volver al borde, el dock reaparece y el panel se corre de vuelta. En los bordes laterales el panel se desliza (se mueve con `SetWindowPos` frame a frame); en arriba/abajo cambia de alto de un salto. Al abrir una app desde el dock, el dock se colapsa en el mismo clic y el panel abre directo pegado al borde; el redespliegue queda bloqueado hasta que el cursor salga del borde. Spec: docs/specs/005-dock-se-oculta-con-panel/.
 - **Por qué:** se gana espacio horizontal sin perder el dock.
 - **Descartado:** animar con transformaciones WPF (por airspace); animar el redimensionado (la página rehace el layout en cada frame); ensanchar el panel; equivalente en Material (el botón no está pegado a un borde y no hay una dirección natural para esconderlo).
+
+### D-023 — Ventana de novedades una vez por versión al actualizar
+- **Estado:** Vigente · **Fecha:** 2026-12-31
+- **Decisión (Lucas):** al arrancar por primera vez en una versión nueva (Store y GitHub; nunca en la primera instalación) se muestra una ventana con las novedades, con botón "Activar" en las funciones que lo admiten. El contenido va compilado en `Services/WhatsNew.cs`. La variable de entorno `QUICKPANEL_DEV=1` la suprime (PC de Lucas). Si aparece, el pedido de reseña pasa al arranque siguiente. Spec: docs/specs/006-ventana-de-novedades/.
+- **Por qué:** las funciones nuevas, sobre todo las que vienen apagadas, pasaban desapercibidas: casi nadie lee las notas de la Store.
+- **Cómo:** en cada publicación (`/release`) se agrega la entrada de la versión a `WhatsNew.cs` con sus claves en los 9 idiomas.
+- **Descartado:** toast (menos espacio para varias novedades); bajar las notas de GitHub al arrancar (red, sin conexión no hay nada, la Store no expone sus notas); estado "ya visto" sincronizado (cada PC se actualiza en momentos distintos).

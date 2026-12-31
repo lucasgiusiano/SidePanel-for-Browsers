@@ -253,6 +253,8 @@ public partial class App : Application
                 ToastService.Show(ToastKind.Warning, Sample(ToastKind.Warning));
                 ToastService.Show(ToastKind.Error, Sample(ToastKind.Error));
             });
+            // Abre la ventana de novedades a demanda (ignora QUICKPANEL_DEV y el estado de review.json).
+            menu.Items.Add(Loc.T("Tray_ShowWhatsNew"), null, (_, _) => Services.ReviewPromptService.ShowWhatsNewNow());
             // Prueba del rebote de descargas: archivo de 2 MB en la carpeta temporal, abierto
             // en el navegador por defecto (hwnd Zero).
             menu.Items.Add(Loc.T("Tray_TestDownload"), null, (_, _) =>

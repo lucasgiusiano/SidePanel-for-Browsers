@@ -18,6 +18,16 @@ relevante. Las 5 entradas más recientes van completas; las anteriores se conden
 
 ---
 
+## 2026-12-31 — Ventana de novedades al actualizar
+- **Spec:** docs/specs/006-ventana-de-novedades/
+- **Commits:** ver la entrada de la publicación 1.0.19
+- **Qué cambió:**
+  - La primera vez que la app arranca en una versión nueva (Store y GitHub, nunca en la primera instalación), a los 8 s se abre una ventana con las novedades de las versiones salteadas. Cada novedad puede tener un botón "Activar" (en 1.0.19: ocultar el dock con un panel abierto, solo en estilo Dock).
+  - Si se muestran novedades, el pedido de reseña pasa al arranque siguiente. Si la app se cierra antes de mostrarlas, se reintenta.
+  - `QUICKPANEL_DEV=1` la suprime (puesta en la PC de Lucas con `setx`). Con `QUICKPANEL_DEBUG=1`, la bandeja suma "Mostrar novedades".
+- **Piezas nuevas:** `Services/WhatsNew.cs` (catálogo: una entrada por versión, D-023), `Settings/WhatsNewWindow.xaml(.cs)`; `ReviewPending`, `NewsPendingFor` y `NewsFrom` en `review.json`; claves `WhatsNew_*` y `Tray_ShowWhatsNew`.
+- **Pendiente:** prueba manual (checklist en `tasks.md`); QP-068 a QP-071.
+
 ## 2026-12-31 — El dock se oculta con un panel abierto
 - **Spec:** docs/specs/005-dock-se-oculta-con-panel/
 - **Commits:** `30b147d`
@@ -61,17 +71,8 @@ relevante. Las 5 entradas más recientes van completas; las anteriores se conden
 - **Piezas nuevas:** `[InstallDelete]` en `installer.iss`. Sin settings ni claves nuevas.
 - **Pendiente:** prueba manual: textos en Configuración, bandeja y diálogos; actualizar con el instalador sobre una versión previa y ver que no queden accesos directos duplicados.
 
-## 2026-12-05 — Íconos correctos
-- **Spec:** docs/specs/004-iconos-correctos/
-- **Commits:** `41ad634`
-- **Qué cambió:**
-  - "Agregar app", la barra del panel y el gestor de apps pasan por `IconCache` (antes cargaban `favicon.ico` directo): ChatGPT, Notion y Discord ya muestran ícono.
-  - La cadena de fuentes solo acepta respuestas que son imagen; el dominio base usa `LinkClassifier.RegistrableDomain`.
-  - Si el host de la app no tiene `favicon.ico` propio, el panel adopta el favicon que declara la página (D-019): Calendar deja de mostrar la "G". El preset de Calendar trae su ícono explícito.
-- **Piezas nuevas:** `IconCache.Adopt` / `AdoptCore` / `OfferPageIcon`; `FaviconChanged` en `AppHostWindow`; `IconUpdated` en `ManageAppsWindow` y `AddAppDialog`; `IconUrl` en los presets. Sin settings ni claves nuevas.
-- **Pendiente:** prueba manual (checklist en `tasks.md`); QP-057 a QP-060.
-
 ## Anteriores
+- **Spec 004 (2026-12-05, `41ad634`)** — Íconos correctos: todo pasa por `IconCache`, solo respuestas que son imagen, ícono declarado por la página si el host no tiene `favicon.ico` (D-019). Pendiente: QP-057 a QP-060.
 - **Spec 003 (2026-12-05, `404658f`)** — Enrutado de links unificado: mismo dominio base o login → panel, resto → navegador (D-018); `Core/LinkClassifier.cs`. Pendiente: QP-054 a QP-056.
 - **Logins en ventana nueva (2026-12-05, `c7c713b`)** — Links `_blank` a proveedores de login quedan en el panel; popups OAuth en `AuthPopupWindow` con el mismo perfil; `AuthHosts` compara por dominio exacto o subdominio. Pendiente: QP-053.
 - **Spec 002 (2026-11-29, `5e697b0`)** — Preview nítida con escalado (QP-011), precarga deshabilitada con Lite (QP-025), escritura atómica de `settings.json` (QP-047), entorno de WebView2 descartado si su navegador muere (QP-020). Pendiente: QP-052.

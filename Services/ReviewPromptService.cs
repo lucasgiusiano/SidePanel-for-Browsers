@@ -29,6 +29,13 @@ public static class ReviewPromptService
     {
         public string LastSeenVersion { get; set; } = "";
         public bool Reviewed { get; set; }
+        // La reseña quedó postergada porque en ese arranque se mostró la ventana de novedades.
+        public bool ReviewPending { get; set; }
+        // Versión cuyas novedades se detectaron pero todavía no se mostraron (la app puede cerrarse
+        // antes de los 8 s del timer). Se limpia recién cuando la ventana se abre de verdad.
+        public string NewsPendingFor { get; set; } = "";
+        // Versión previa al momento de detectar la actualización: base para recalcular las novedades pendientes.
+        public string NewsFrom { get; set; } = "";
     }
 
     private static State _state = new();
@@ -43,14 +50,55 @@ public static class ReviewPromptService
         Load();
 
         string current = StartupService.AppVersionString;
-        bool firstRun = string.IsNullOrEmpty(_state.LastSeenVersion);
-        bool isUpdate = !firstRun && _state.LastSeenVersion != current;
-        bool shouldAsk = isUpdate && !_state.Reviewed;
+        string previous = _state.LastSeenVersion;
+        bool firstRun = string.IsNullOrEmpty(previous);
+        bool isUpdate = !firstRun && previous != current;
+
+        IReadOnlyList<WhatsNewRelease> news = Array.Empty<WhatsNewRelease>();
+        if (!WhatsNew.SuppressedOnThisPc)
+        {
+            if (isUpdate)
+            {
+                // Si quedaban novedades pendientes de una versión anterior, se acumulan desde su origen.
+                string from = !string.IsNullOrEmpty(_state.NewsPendingFor) && !string.IsNullOrEmpty(_state.NewsFrom)
+                    ? _state.NewsFrom
+                    : previous;
+                news = WhatsNew.For(from, current);
+                if (news.Count > 0) _state.NewsFrom = from;
+            }
+            else if (!firstRun && _state.NewsPendingFor == current && !string.IsNullOrEmpty(_state.NewsFrom))
+            {
+                // Mismo arranque que ya las detectó pero la app se cerró antes de mostrarlas: reintentar.
+                news = WhatsNew.For(_state.NewsFrom, current);
+            }
+        }
+        bool showNews = news.Count > 0;
+        _state.NewsPendingFor = showNews ? current : "";
+        if (!showNews) _state.NewsFrom = "";
+        bool askReview = !_state.Reviewed && (isUpdate || _state.ReviewPending);
+
+        // Nunca dos ventanas en el mismo arranque: si hay novedades, la reseña pasa al próximo.
+        if (showNews && askReview) { _state.ReviewPending = true; askReview = false; }
+        else if (askReview) _state.ReviewPending = false;
 
         _state.LastSeenVersion = current;
         Save();
 
-        if (!shouldAsk) return;
+        if (showNews)
+        {
+            var newsTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(8) };
+            newsTimer.Tick += (_, _) =>
+            {
+                newsTimer.Stop();
+                // Ya se va a mostrar: recién ahora deja de estar pendiente.
+                _state.NewsPendingFor = "";
+                Save();
+                new Settings.WhatsNewWindow(news, current).Show();
+            };
+            newsTimer.Start();
+        }
+
+        if (!askReview) return;
 
         var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(45) };
         timer.Tick += (_, _) =>
@@ -59,6 +107,28 @@ public static class ReviewPromptService
             new Settings.ReviewPromptWindow().Show();
         };
         timer.Start();
+    }
+
+    /// <summary>
+    /// Abre la ventana de novedades a demanda (bandeja en modo debug): las de la versión actual,
+    /// o la release más nueva del catálogo si la actual no tiene. Ignora QUICKPANEL_DEV y no toca review.json.
+    /// </summary>
+    public static void ShowWhatsNewNow()
+    {
+        string current = StartupService.AppVersionString;
+        var releases = WhatsNew.TryParse(current, out var cur)
+            ? WhatsNew.Releases.Where(r => r.Version == cur && r.Items.Count > 0).ToList()
+            : new List<WhatsNewRelease>();
+        string titleVersion = current;
+        if (releases.Count == 0)
+        {
+            var newest = WhatsNew.Releases.Where(r => r.Items.Count > 0).OrderByDescending(r => r.Version).FirstOrDefault();
+            if (newest == null) return;
+            releases.Add(newest);
+            // Cayó a la release más nueva del catálogo: el título lleva ESA versión y no la instalada.
+            titleVersion = newest.Version.ToString(3);
+        }
+        new Settings.WhatsNewWindow(releases, titleVersion).Show();
     }
 
     /// <summary>

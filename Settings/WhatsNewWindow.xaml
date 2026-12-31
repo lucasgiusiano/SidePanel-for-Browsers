@@ -1,0 +1,39 @@
+<Window x:Class="QuickPanel.Settings.WhatsNewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:QuickPanel.Services"
+        Title="SidePanel for Browsers"
+        Width="440" SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" Background="{x:Null}"
+        WindowStartupLocation="CenterScreen" ShowInTaskbar="False" Topmost="True"
+        ResizeMode="NoResize">
+
+    <Border CornerRadius="20" Background="{DynamicResource Md3Surface}"
+            BorderBrush="{DynamicResource Md3Outline}" BorderThickness="1" Margin="16">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="28" ShadowDepth="6" Opacity="0.55" Color="#000000"/>
+        </Border.Effect>
+
+        <Grid Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Margin="0,0,0,14">
+                <TextBlock Text="✨" FontSize="28" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+                <TextBlock x:Name="TitleText" FontSize="17" FontWeight="SemiBold"
+                           TextWrapping="Wrap" Foreground="{DynamicResource Md3OnSurface}"/>
+            </StackPanel>
+
+            <!-- El tope lo pone el MaxHeight de la ventana (constructor): la fila * se achica y la lista scrollea -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="ItemsPanel"/>
+            </ScrollViewer>
+
+            <Button Grid.Row="2" Content="{loc:Loc WhatsNew_Close}" IsCancel="True" Click="Close_Click"
+                    Style="{StaticResource Md3TextButton}" HorizontalAlignment="Right" Margin="0,10,0,0"/>
+        </Grid>
+    </Border>
+</Window>
