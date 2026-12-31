@@ -164,7 +164,7 @@ tiempos `[perf]` (apertura de panel, `SettingsService.Save` > 5 ms, `RebuildApps
 | QP-063 | Por verificar | Media | [release] | Instalador renombrado a "SidePanel for Browsers": actualización sobre una versión previa sin probar |
 | QP-064 | Abierto | Baja | [tooling] | `graphify` no está disponible en la terminal: el grafo no se actualiza tras los cambios |
 
-**Spec 005** (`005-dock-se-oculta-con-panel`, sin commit)
+**Spec 005** (`005-dock-se-oculta-con-panel`, commit `30b147d`)
 
 | ID | Estado | Sev. | Área | Título |
 |---|---|---|---|---|

@@ -20,7 +20,7 @@ relevante. Las 5 entradas más recientes van completas; las anteriores se conden
 
 ## 2026-12-31 — El dock se oculta con un panel abierto
 - **Spec:** docs/specs/005-dock-se-oculta-con-panel/
-- **Commits:** sin commit
+- **Commits:** `30b147d`
 - **Qué cambió:**
   - Switch nuevo en Configuración → Dock (apagado por defecto, se sincroniza): al abrir una app, el dock se colapsa en el mismo clic y el panel abre directo a ~20 DIP del borde visible, sin tapar la pestaña.
   - El dock vuelve al llevar el cursor al borde, quedándose unos 180 ms, o con clic en la pestaña. Tras abrir un panel, el redespliegue queda bloqueado 500 ms y hasta que el cursor salga del borde. No cambia de estado con un botón del mouse apretado ni durante la animación de apertura. Con un panel abierto se vuelve a colapsar tras 700 ms con el cursor afuera.
