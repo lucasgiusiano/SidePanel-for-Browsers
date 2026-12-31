@@ -164,6 +164,14 @@ tiempos `[perf]` (apertura de panel, `SettingsService.Save` > 5 ms, `RebuildApps
 | QP-063 | Por verificar | Media | [release] | Instalador renombrado a "SidePanel for Browsers": actualización sobre una versión previa sin probar |
 | QP-064 | Abierto | Baja | [tooling] | `graphify` no está disponible en la terminal: el grafo no se actualiza tras los cambios |
 
+**Spec 005** (`005-dock-se-oculta-con-panel`, sin commit)
+
+| ID | Estado | Sev. | Área | Título |
+|---|---|---|---|---|
+| QP-065 | Por verificar | Media | [dock] | Dock oculto con panel abierto (spec 005): sin prueba en ejecución |
+| QP-066 | Por verificar | Baja | [dock] | Deslizamiento del panel moviendo la ventana cuadro a cuadro: fluidez sin medir |
+| QP-067 | Abierto | Baja | [i18n] | Traducciones de `Settings_HideDockWithPanel*` sin revisar |
+
 ---
 
 ## Entradas abiertas
@@ -438,6 +446,24 @@ tiempos `[perf]` (apertura de panel, `SettingsService.Save` > 5 ms, `RebuildApps
 - **Cómo reproducir:** una app cuyo botón de login use `window.open` sin features; pulsar el botón.
 - **Solución propuesta:** si la URL es de login (`LinkClassifier.IsAuthUrl`) y no es claramente un link (`ev.IsUserInitiated` con `Name` vacío no alcanza a distinguirlo), abrirla en `AuthPopupWindow` en vez de navegar en el panel. Contra: "Acceder" de Calendar (link con `noopener`) quedaría en el popup en lugar del panel. Decidir con un caso real.
 - **Cómo verificar:** el login en popup sin tamaño termina y la app queda logueada.
+
+### QP-065 — Dock oculto con panel abierto (spec 005): sin prueba en ejecución
+- **Estado:** Por verificar · **Severidad:** Media · **Área:** [dock] · **Origen:** spec 005
+- **Dónde:** `Overlay/DockBarWindow.xaml.cs` (`UpdateProximity`, `CollapseForPanel`, `NotifyPanelsAtEdge`, `Expand`, `Collapse`, `Tab_Up`); `Core/OverlayManager.cs` (`OpenApp`, `AnchorRectFor`, `OnPanelsAtEdgeChanged`, `IsRevealing`); `AppWindow/AppHostWindow.xaml.cs` (`SlideTo`, `StopSlide`).
+- **Riesgos a mirar:** rebote abrir/cerrar al ir y venir entre el dock y el panel; preview de Quick/Fancy desalineada; grip apretado justo al empezar el colapso; navegador minimizado con el dock desplegado.
+- **Cómo verificar:** checklist de `docs/specs/005-dock-se-oculta-con-panel/tasks.md`.
+
+### QP-066 — Deslizamiento del panel moviendo la ventana cuadro a cuadro: fluidez sin medir
+- **Estado:** Por verificar · **Severidad:** Baja · **Área:** [dock] · **Origen:** spec 005
+- **Dónde:** `AppWindow/AppHostWindow.xaml.cs` → `SlideTo` (asigna `Left` en cada `CompositionTarget.Rendering`, un `SetWindowPos` por cuadro con el WebView2 hijo).
+- **Síntoma posible:** en PCs lentas o con varios monitores, el panel podría tironear o ir un cuadro atrás de la barra.
+- **Solución propuesta:** si pasa, saltar sin animación (como con `PanelAnimation = Off`) o bajar la frecuencia. No usar transformaciones WPF (airspace).
+- **Cómo verificar:** con el switch encendido, colapsar y desplegar el dock varias veces con Gmail o Notion abiertos y mirar la fluidez.
+
+### QP-067 — Traducciones de `Settings_HideDockWithPanel*` sin revisar
+- **Estado:** Abierto · **Severidad:** Baja · **Área:** [i18n] · **Origen:** spec 005
+- **Dónde:** `Services/Translations.cs` → `Settings_HideDockWithPanel`, `Settings_HideDockWithPanelDesc` (los 9 idiomas, escritos sin revisión de un hablante nativo).
+- **Cómo verificar:** revisar los textos en Configuración → Dock en cada idioma.
 
 ---
 

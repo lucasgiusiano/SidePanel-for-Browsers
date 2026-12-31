@@ -32,6 +32,10 @@ public static class PanelGeometry
     public const double MinPanel = 320;
     private const double Margin  = 10;
 
+    /// <summary>Margen entre el ancla y el panel. Público para que el OverlayManager pueda
+    /// construir un ancla virtual que deje el panel a una distancia exacta del borde.</summary>
+    public const double AnchorMargin = Margin;
+
     /// <summary>Separación entre el panel y los bordes de la referencia (mismo margen de 16
     /// que usa la barra del dock), para que se vea flotando.</summary>
     private const double VGap = 16;

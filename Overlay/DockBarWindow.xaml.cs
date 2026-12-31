@@ -31,6 +31,17 @@ public partial class DockBarWindow : Window
     private bool _animating;
     private int  _outsideTicks; // ticks consecutivos con el cursor fuera de la zona
 
+    // Duraciones de las animaciones de la barra (las usa también el aviso al OverlayManager).
+    private const int ExpandMs = 220, CollapseMs = 200;
+
+    // "Ocultar el dock con el panel" (HideDockWithPanel). Las demoras se miden por tiempo, no por ticks.
+    private DateTime  _redeployBlockedUntil;  // tras abrir un panel, no volver a desplegar antes de esto...
+    private bool      _redeployNeedsExit;     // ...ni hasta que el cursor salga una vez de la franja
+    private DateTime? _hotSince;              // desde cuándo está el cursor en la franja (permanencia)
+    private DateTime? _outsideSince;          // desde cuándo está afuera de la zona (con panel abierto)
+    private bool      _lastPanelsAtEdge;      // último valor de PanelsAtEdge avisado al manager
+    private const int HotDwellMs = 180, OutsideWithPanelMs = 700;
+
     // Id de la carpeta expandida inline (una a la vez). El despliegue como cápsula
     // lateral con z-order sobre los paneles queda para la siguiente iteración.
     private string? _expandedGroupId;
@@ -74,6 +85,44 @@ public partial class DockBarWindow : Window
     /// <summary>True si la barra es horizontal (dock arriba o abajo).</summary>
     public bool IsHorizontal => _edge is DockEdge.Top or DockEdge.Bottom;
 
+    /// <summary>Separación (DIP) entre el borde VISIBLE de la referencia y el panel cuando el
+    /// dock está colapsado. Debe ser mayor que la pestaña (que el panel no la tape) y dejar
+    /// ≥ 4 DIP entre el fin de la franja de activación (HotZoneInner, medida desde el borde
+    /// exterior de la ventana) y el panel, para que la franja nunca quede sobre el panel.</summary>
+    public static double EdgeGap => Math.Max(20, TabShort + 6);
+
+    /// <summary>True si los paneles deben ir pegados al borde: ajuste encendido y dock colapsado
+    /// (o colapsándose: _expanded cambia al INICIO de Expand/Collapse, así la geometría apunta
+    /// al destino durante la animación).</summary>
+    public bool PanelsAtEdge => SettingsService.Current.HideDockWithPanel && !_expanded;
+
+    /// <summary>Avisa al manager si PanelsAtEdge cambió desde el último aviso.</summary>
+    private void NotifyPanelsAtEdge(TimeSpan duration, bool expanding)
+    {
+        bool v = PanelsAtEdge;
+        if (v == _lastPanelsAtEdge) return;
+        _lastPanelsAtEdge = v;
+        _manager.OnPanelsAtEdgeChanged(duration, expanding);
+    }
+
+    /// <summary>Lo llama el OverlayManager al abrir una app desde el dock: con el ajuste
+    /// encendido colapsa la barra de inmediato y bloquea el redespliegue hasta que pasen 500 ms
+    /// y el cursor salga de la franja (evita el ciclo cerrar → cursor aún en el borde → abrir).
+    /// Si ya estaba colapsado no hace nada más: la geometría ya es la del borde.</summary>
+    public void CollapseForPanel()
+    {
+        if (!SettingsService.Current.HideDockWithPanel || _moveMode) return;
+        _redeployBlockedUntil = DateTime.UtcNow.AddMilliseconds(500);
+        _redeployNeedsExit = true;
+        _hotSince = null;
+        if (_expanded) Collapse();
+    }
+
+    // Botón izquierdo o derecho apretado (redimensionar el panel, seleccionar texto, menú contextual).
+    private static bool MouseButtonDown() =>
+        (Win32.GetAsyncKeyState(Win32.VK_LBUTTON) & 0x8000) != 0 ||
+        (Win32.GetAsyncKeyState(Win32.VK_RBUTTON) & 0x8000) != 0;
+
     // Modo mover la pestaña a lo largo del borde.
     private bool _moveMode;
     private bool _tabDragging;
@@ -107,6 +156,7 @@ public partial class DockBarWindow : Window
         _proximityTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(180) };
         _proximityTimer.Tick += (_, _) => UpdateProximity();
         _proximityTimer.Start();
+        _lastPanelsAtEdge = PanelsAtEdge;
 
         // IconCache.Get no bloquea: un ícono sin cachear se descarga en segundo plano y,
         // al terminar, hay que redibujar el dock para reemplazar la inicial. Llega desde otro hilo.
@@ -405,6 +455,9 @@ public partial class DockBarWindow : Window
             e.Handled = true;
             return;
         }
+        // No desplegar durante la animación de apertura: movería el panel encubierto y
+        // desalinearía la preview.
+        if (SettingsService.Current.HideDockWithPanel && _manager.IsRevealing) return;
         Expand();
     }
 
@@ -468,7 +521,16 @@ public partial class DockBarWindow : Window
     /// que el auto-hide del botón flotante.</summary>
     private void UpdateProximity()
     {
+        // El timer rápido (90 ms) solo rige con el ajuste encendido Y un panel abierto (permanencia
+        // y bloqueos medidos por tiempo); en cualquier otro caso 180 ms, como antes.
+        bool hide = SettingsService.Current.HideDockWithPanel;
+        int wantMs = hide && _manager.IsAnyPanelOpen ? 90 : 180;
+        if ((int)_proximityTimer.Interval.TotalMilliseconds != wantMs)
+            _proximityTimer.Interval = TimeSpan.FromMilliseconds(wantMs);
+
         if (_animating) return;
+        // Cubre el cambio del ajuste en caliente (los paneles saltan al borde o vuelven).
+        NotifyPanelsAtEdge(TimeSpan.Zero, expanding: _expanded);
         if (_drag.IsDragging) return; // arrastrando un ícono: no colapsar bajo el cursor
         ApplyTabVisibility();          // aplica en caliente los cambios de Configuración
         ApplyTabPosition();            // y la posición de la pestaña (movida en otra ventana)
@@ -488,7 +550,70 @@ public partial class DockBarWindow : Window
             // En modo "solo clic" el despliegue lo hace únicamente la pestaña (Tab_Up).
             if (SettingsService.Current.DockClickToOpen) return;
             bool nearEdge = along >= 0 && along <= len && depth <= HotZoneInner && depth >= -4;
+            if (hide && _manager.IsAnyPanelOpen)
+            {
+                // Con un panel abierto el dock no se redespliega de inmediato: hay que haber salido
+                // de la franja, esperar el bloqueo, que no haya botón apretado ni animación de
+                // apertura, y permanecer ~180 ms (un pase rápido hacia el panel no despliega).
+                if (_redeployNeedsExit)
+                {
+                    if (!nearEdge) _redeployNeedsExit = false;
+                    _hotSince = null;
+                    return;
+                }
+                if (DateTime.UtcNow < _redeployBlockedUntil || _manager.IsRevealing || MouseButtonDown())
+                {
+                    _hotSince = null;
+                    return;
+                }
+                if (nearEdge)
+                {
+                    _hotSince ??= DateTime.UtcNow;
+                    if ((DateTime.UtcNow - _hotSince.Value).TotalMilliseconds >= HotDwellMs)
+                    {
+                        _hotSince = null;
+                        Expand();
+                    }
+                }
+                else _hotSince = null;
+                return;
+            }
+            _hotSince = null;
             if (nearEdge) Expand();
+        }
+        else if (hide)
+        {
+            // Mismo cálculo de zona que abajo. Con el ajuste encendido un panel abierto NO mantiene
+            // la barra: la mantienen la zona, el menú contextual, la animación de apertura y el botón apretado.
+            bool inside =
+                depth <= BarMarginEdge + BarThick + 12 && depth >= -(20 + OutsideGap()) &&
+                along >= -8 && along <= len + 8;
+
+            if (inside || AppContextMenu.IsOpen || _manager.IsRevealing || MouseButtonDown())
+            {
+                _outsideTicks = 0;
+                _outsideSince = null;
+            }
+            else if (_manager.IsAnyPanelOpen)
+            {
+                // Ir del dock al panel cruza un hueco: colapsar recién tras ≥ 700 ms seguidos afuera.
+                _outsideTicks = 0;
+                _outsideSince ??= DateTime.UtcNow;
+                if ((DateTime.UtcNow - _outsideSince.Value).TotalMilliseconds >= OutsideWithPanelMs)
+                {
+                    _outsideSince = null;
+                    Collapse();
+                }
+            }
+            else
+            {
+                _outsideSince = null;
+                if (++_outsideTicks >= 2)
+                {
+                    _outsideTicks = 0;
+                    Collapse();
+                }
+            }
         }
         else
         {
@@ -573,16 +698,22 @@ public partial class DockBarWindow : Window
         _expanded = true;
         _animating = true;
         _outsideTicks = 0;
+        _outsideSince = null;
+        _hotSince = null;
 
         Tab.Visibility = Visibility.Collapsed;
         Bar.Visibility = Visibility.Visible;
 
+        // Al desplegar (todos los bordes) los paneles dejan de estar pegados al borde: aviso al inicio.
+        NotifyPanelsAtEdge(TimeSpan.FromMilliseconds(ExpandMs), expanding: true);
+
         // Desliza desde fuera de pantalla (del lado de su borde) hacia su lugar.
-        var anim = new DoubleAnimation(HiddenOffset, 0, TimeSpan.FromMilliseconds(220))
+        var anim = new DoubleAnimation(HiddenOffset, 0, TimeSpan.FromMilliseconds(ExpandMs))
         {
             EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
         };
-        anim.Completed += (_, _) => _animating = false;
+        // Si un Collapse interrumpió esta animación, no bajar _animating: lo baja la del Collapse.
+        anim.Completed += (_, _) => { if (_expanded) _animating = false; };
         SlideTransform.BeginAnimation(SlideProperty, anim);
     }
 
@@ -591,9 +722,15 @@ public partial class DockBarWindow : Window
         if (!_expanded) return;
         _expanded = false;
         _animating = true;
+        _outsideSince = null;
+        _hotSince = null;
+
+        // Laterales: los paneles se corren al inicio. Arriba/abajo cambian de alto: recién cuando la
+        // barra ya salió (en el Completed, abajo).
+        if (!IsHorizontal) NotifyPanelsAtEdge(TimeSpan.FromMilliseconds(CollapseMs), expanding: false);
 
         var prop = SlideProperty;
-        var anim = new DoubleAnimation(HiddenOffset, TimeSpan.FromMilliseconds(200))
+        var anim = new DoubleAnimation(HiddenOffset, TimeSpan.FromMilliseconds(CollapseMs))
         {
             EasingFunction = new CubicEase { EasingMode = EasingMode.EaseIn }
         };
@@ -602,6 +739,7 @@ public partial class DockBarWindow : Window
             _animating = false;
             if (!_expanded)
             {
+                if (IsHorizontal) NotifyPanelsAtEdge(TimeSpan.Zero, expanding: false);
                 Bar.Visibility = Visibility.Collapsed;
                 SlideTransform.BeginAnimation(prop, null);
                 SlideTransform.X = 0;

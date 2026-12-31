@@ -139,6 +139,10 @@ public class QuickPanelSettings
     /// <summary>Dock: ocultar la pestaña "‹". El dock sigue desplegándose por proximidad.</summary>
     public bool HideDockHandle { get; set; } = false;
 
+    /// <summary>Dock: con un panel abierto, el dock se esconde hacia su borde y el panel se
+    /// acerca al borde; vuelve al llevar el cursor al borde (o con clic en la pestaña).</summary>
+    public bool HideDockWithPanel { get; set; } = false;
+
     /// <summary>Ocultar la pestaña del dock / el botón flotante mientras el navegador está en
     /// pantalla completa (ej. un video de YouTube a pantalla completa).</summary>
     public bool HideInFullscreen { get; set; } = true;

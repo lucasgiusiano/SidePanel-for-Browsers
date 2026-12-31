@@ -302,6 +302,7 @@ public partial class SettingsWindow : Window
         }).IsChecked = true;
         ChkDockClick.IsChecked = s.DockClickToOpen;
         ChkHideHandle.IsChecked = s.HideDockHandle;
+        ChkHideWithPanel.IsChecked = s.HideDockWithPanel;
         ChkFullscreen.IsChecked = s.HideInFullscreen;
         (s.MenuMode == MenuMode.Dock ? ModeDock : ModeMaterial).IsChecked = true;
         (s.AnchorMode == AnchorMode.Desktop ? AnchorDesktop : AnchorBrowser).IsChecked = true;
@@ -720,6 +721,12 @@ public partial class SettingsWindow : Window
         }
         SettingsService.Save();
         UpdateDockOptions();
+    }
+
+    private void HideWithPanel_Click(object sender, RoutedEventArgs e)
+    {
+        SettingsService.Current.HideDockWithPanel = ChkHideWithPanel.IsChecked == true;
+        SettingsService.Save();
     }
 
     /// <summary>Animación de apertura de paneles. Aplica desde la próxima apertura.</summary>

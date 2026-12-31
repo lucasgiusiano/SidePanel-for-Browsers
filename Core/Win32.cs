@@ -97,6 +97,11 @@ public const uint DWMWA_COLOR_NONE  = 0xFFFFFFFE;
     [DllImport("user32.dll")]
     public static extern bool GetCursorPos(out POINT lpPoint);
 
+    // Estado de un botón del mouse en este instante (bit 0x8000 = apretado), aunque el clic sea de otra ventana.
+    [DllImport("user32.dll")]
+    public static extern short GetAsyncKeyState(int vKey);
+    public const int VK_LBUTTON = 0x01, VK_RBUTTON = 0x02;
+
     [DllImport("user32.dll")]
     public static extern bool ReleaseCapture();
 

@@ -34,6 +34,7 @@ un agente queda `Pendiente` hasta que Lucas lo confirme.
 | D-019 | Vigente | Ícono declarado por la página cuando el host no tiene `favicon.ico` propio |
 | D-020 | Vigente | Nombre visible "SidePanel for Browsers", nombre interno QuickPanel |
 | D-021 | Vigente | Publicación estándar con la skill `/release` (GitHub + Store) |
+| D-022 | Vigente | El dock se oculta con un panel abierto (opcional); Material queda fuera |
 
 ## Decisiones
 
@@ -146,3 +147,9 @@ un agente queda `Pendiente` hasta que Lucas lo confirme.
 - **Por qué:** el circuito tiene muchos pasos fáciles de olvidar (versión en tres archivos, notas, 9 idiomas, límites de la Store) y no hay Visual Studio con empaquetado MSIX en esta PC.
 - **Cómo:** el paquete se arma con `store/build-msix.ps1` (SDK de Windows); Partner Center se opera en una pestaña en segundo plano sin capturas; Lucas sube el `.appxbundle` a mano (la herramienta del navegador sube hasta 10 MB) y confirma el envío a certificación.
 - **Descartado:** instalar Visual Studio solo para empaquetar; editar las fichas campo por campo; publicar a la Store sin confirmación de Lucas.
+
+### D-022 — El dock se oculta con un panel abierto (opcional); Material queda fuera
+- **Estado:** Vigente · **Fecha:** 2026-12-31
+- **Decisión (Lucas):** switch `HideDockWithPanel` (apagado por defecto). Con un panel abierto, el dock se colapsa al alejar el cursor y el panel se corre hasta quedar a una separación fija del borde; al volver al borde, el dock reaparece y el panel se corre de vuelta. En los bordes laterales el panel se desliza (se mueve con `SetWindowPos` frame a frame); en arriba/abajo cambia de alto de un salto. Al abrir una app desde el dock, el dock se colapsa en el mismo clic y el panel abre directo pegado al borde; el redespliegue queda bloqueado hasta que el cursor salga del borde. Spec: docs/specs/005-dock-se-oculta-con-panel/.
+- **Por qué:** se gana espacio horizontal sin perder el dock.
+- **Descartado:** animar con transformaciones WPF (por airspace); animar el redimensionado (la página rehace el layout en cada frame); ensanchar el panel; equivalente en Material (el botón no está pegado a un borde y no hay una dirección natural para esconderlo).

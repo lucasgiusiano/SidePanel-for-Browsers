@@ -231,6 +231,7 @@ public sealed class OverlayManager : IDisposable
 
         // Una apertura nueva interrumpe la animación en curso (si la hay).
         _revealTicket++;
+        _revealing = false;
         // Un re-clic sobre el panel que ya está a la vista funde la preview en vez de cortarla.
         if (_proxy != null && _proxy.IsVisible && _proxyAppId == app.Id
             && _appWindows.TryGetValue(app.Id, out var shown) && shown.IsShownToUser)
@@ -252,6 +253,12 @@ public sealed class OverlayManager : IDisposable
         foreach (var kv in _appWindows)
             if (kv.Key != app.Id && kv.Value.IsVisible && !kv.Value.IsPreloading)
                 kv.Value.HideFromHotkey();
+
+        // Con "ocultar el dock con el panel": colapsar ANTES de calcular cualquier destino, así
+        // PanelsAtEdge ya es true y el panel abre directo pegado al borde. Va después de ocultar
+        // los otros paneles para que el anterior se oculte antes de que el colapso lo reubique.
+        // El rect del ícono ya viene medido y BarRect() no depende del deslizamiento.
+        if (_dockMode) _dock!.CollapseForPanel();
 
         _appWindows.TryGetValue(app.Id, out var existing);
         if (existing != null)
@@ -314,7 +321,9 @@ public sealed class OverlayManager : IDisposable
         var win = new AppHostWindow(
             app, Anchor.OwnerHwnd, CurrentSideFor(id), originRelY,
             computeBounds: w => PanelGeometry.Compute(Anchor.BoundsDip, Placement, CurrentSideFor(id), w, AnchorRectFor(id)),
-            maxWidth: () => PanelGeometry.MaxWidth(Anchor.BoundsDip, Placement, CurrentSideFor(id), AnchorRectFor(id)),
+            // Ancho máximo siempre con la barra REAL (no el ancla virtual del borde), para que el
+            // ancho del panel no cambie entre dock desplegado y colapsado.
+            maxWidth: () => PanelGeometry.MaxWidth(Anchor.BoundsDip, Placement, CurrentSideFor(id), AnchorRectFor(id, ignoreEdge: true)),
             isAnchorAlive: () => Anchor.IsAlive,
             // Con animación, el panel arranca encubierto: carga por detrás mientras
             // la animación corre encima.
@@ -349,6 +358,11 @@ public sealed class OverlayManager : IDisposable
     /// ticket distinto sabe que fue interrumpida y no toca nada.</summary>
     private int _revealTicket;
 
+    // True mientras corre la animación de apertura (la preview tiene destino fijo): el dock no
+    // debe colapsar ni desplegarse en ese lapso.
+    private bool _revealing;
+    public bool IsRevealing => _revealing;
+
     private PanelRevealWindow Proxy
     {
         get
@@ -372,6 +386,7 @@ public sealed class OverlayManager : IDisposable
                                    PanelAnimation anim, PanelGeometry.Rect? iconRectDip, long t0)
     {
         int ticket = _revealTicket;
+        _revealing = true;
         AppHostWindow? win = existing;
         var proxy = Proxy;
         try
@@ -429,6 +444,11 @@ public sealed class OverlayManager : IDisposable
             if (win == null) { win = CreatePanel(app, originRelY, cloaked: false); win.OpenStartTs = t0; win.Show(); }
             else if (!win.IsClosed) { win.OpenStartTs = t0; win.Reveal(); }
         }
+        finally
+        {
+            // Solo la animación vigente baja la bandera: una interrumpida ya la reinició OpenApp.
+            if (ticket == _revealTicket) _revealing = false;
+        }
     }
 
     /// <summary>
@@ -462,7 +482,7 @@ public sealed class OverlayManager : IDisposable
         _               => PanelPlacement.Beside
     };
 
-    private PanelGeometry.Rect AnchorRectFor(string appId)
+    private PanelGeometry.Rect AnchorRectFor(string appId, bool ignoreEdge = false)
     {
         if (!_dockMode)
         {
@@ -471,12 +491,53 @@ public sealed class OverlayManager : IDisposable
         }
 
         var bar = _dock!.BarRect();
+
+        // Dock colapsado con "ocultar el dock con el panel": ancla virtual de grosor 0 sobre una
+        // línea paralela al borde, calculada para que PanelGeometry deje el panel a EdgeGap del
+        // borde VISIBLE de la referencia (bounds menos el desborde invisible de DWM).
+        // ignoreEdge: se usa para el ancho máximo, que debe salir de la barra real.
+        if (_dock.PanelsAtEdge && !ignoreEdge)
+        {
+            var b = Anchor.BoundsDip;
+            double o = Anchor.EdgeOverflow, g = DockBarWindow.EdgeGap, m = PanelGeometry.AnchorMargin;
+            switch (Anchor.DockEdge)
+            {
+                // Right/Left (Beside): panel.right = anchor.Left - m  /  panel.left = anchor.Right + m
+                case DockEdge.Right: return new PanelGeometry.Rect(b.Right - o - g + m, b.Top, 0, b.Height);
+                case DockEdge.Left:  return new PanelGeometry.Rect(b.Left + o + g - m, b.Top, 0, b.Height);
+            }
+            // Horizontal: mismo centro X que la proyección del ícono (conserva el lado y el borde fijo).
+            double cx = bar.Left + (_iconOffsets.TryGetValue(appId, out var o2) ? o2 : bar.Width / 2);
+            const double hw = 22;
+            // Bottom (Above): panel.bottom = anchor.Top - m  /  Top (Below): panel.top = anchor.Bottom + m (alto 0)
+            return Anchor.DockEdge == DockEdge.Bottom
+                ? new PanelGeometry.Rect(cx - hw, b.Bottom - o - g + m, hw * 2, 0)
+                : new PanelGeometry.Rect(cx - hw, b.Top + o + g - m, hw * 2, 0);
+        }
+
         if (!_dock.IsHorizontal) return bar;
 
         // Dock horizontal: el ícono de la app proyectado sobre la barra.
         double c = bar.Left + (_iconOffsets.TryGetValue(appId, out var off) ? off : bar.Width / 2);
         const double half = 22;
         return new PanelGeometry.Rect(c - half, bar.Top, half * 2, bar.Height);
+    }
+
+    /// <summary>
+    /// El dock cambió entre colapsado y desplegado con "ocultar el dock con el panel": los
+    /// paneles visibles cambian de destino y se deslizan con la misma duración y curva que la
+    /// barra (al desplegar entra con EaseOut, al colapsar sale con EaseIn). Si cambia el
+    /// tamaño o no hay animación, saltan; los ocultos no se tocan (lo decide SlideTo).
+    /// </summary>
+    public void OnPanelsAtEdgeChanged(TimeSpan duration, bool expanding)
+    {
+        // Con el navegador minimizado Windows ocultó los paneles junto al dueño; al restaurar,
+        // Reposition → Reanchor los ubica según el estado actual del dock (igual criterio que Reposition).
+        if (_disposed || Anchor.IsMinimized) return;
+        foreach (var w in _appWindows.Values.ToList())
+        {
+            try { w.SlideTo(duration, easeOut: expanding); } catch { }
+        }
     }
 
     private PanelSide CurrentSideFor(string appId)

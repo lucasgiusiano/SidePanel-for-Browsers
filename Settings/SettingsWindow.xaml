@@ -308,6 +308,12 @@
                         <TextBlock Text="{loc:Loc Settings_HideDockHandleDesc}"
                                    FontSize="11" TextWrapping="Wrap" Margin="0,0,68,12"
                                    Foreground="{DynamicResource Md3OnSurfaceVariant}"/>
+
+                        <CheckBox x:Name="ChkHideWithPanel" Content="{loc:Loc Settings_HideDockWithPanel}"
+                                  Style="{StaticResource Md3Switch}" Click="HideWithPanel_Click"/>
+                        <TextBlock Text="{loc:Loc Settings_HideDockWithPanelDesc}"
+                                   FontSize="11" TextWrapping="Wrap" Margin="0,0,68,12"
+                                   Foreground="{DynamicResource Md3OnSurfaceVariant}"/>
                     </StackPanel>
 
                     <!-- ═══ Menú flotante (solo Material; oculto en modo Dock) ═══ -->

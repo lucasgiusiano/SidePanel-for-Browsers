@@ -88,6 +88,7 @@ public partial class AppHostWindow : Window
         Closed += (_, _) =>
         {
             IsClosed = true;
+            StopSlide(); // CompositionTarget.Rendering es estático: sin desuscribir, el panel cerrado seguiría vivo
             _previewTimer?.Stop();
             _preloadTimer?.Stop();
             _preloadHideTimer?.Stop();
@@ -509,8 +510,65 @@ public partial class AppHostWindow : Window
         Math.Max(PanelGeometry.MinPanel,
             app.HasCustomWidth ? app.CustomWidth : SettingsService.Current.PanelWidth);
 
+    private EventHandler? _slideHandler;
+
+    private void StopSlide()
+    {
+        if (_slideHandler == null) return;
+        System.Windows.Media.CompositionTarget.Rendering -= _slideHandler;
+        _slideHandler = null;
+    }
+
+    /// <summary>
+    /// Desliza el panel visible hasta su destino actual con la duración y la curva de la
+    /// barra del dock. Solo se mueve la ventana (Left/Top): nada de transformaciones ni
+    /// opacidad WPF sobre el panel (airspace con el WebView). Mover sin redimensionar no
+    /// provoca relayout de la página. Si cambia el tamaño, o no hay nada que animar, salta.
+    /// </summary>
+    public void SlideTo(TimeSpan duration, bool easeOut)
+    {
+        StopSlide();
+        // Oculto: reposicionarlo deja el WebView en blanco (igual que Reanchor).
+        if (_hidden || IsClosed) return;
+        if (!IsShownToUser || duration <= TimeSpan.Zero
+            || SettingsService.Current.PanelAnimation == PanelAnimation.Off)
+        {
+            AnchorToEdge();
+            return;
+        }
+        if (!_isAnchorAlive()) return;
+
+        var g = _computeBounds(EffectiveWidth);
+        if (Math.Abs(g.Width - Width) > 0.5 || Math.Abs(g.Height - Height) > 0.5)
+        {
+            AnchorToEdge(); // cambia el tamaño: salto
+            return;
+        }
+        double x0 = Left, y0 = Top;
+        if (Math.Abs(g.Left - x0) <= 0.5 && Math.Abs(g.Top - y0) <= 0.5) return;
+
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        var ease = new CubicEase { EasingMode = easeOut ? EasingMode.EaseOut : EasingMode.EaseIn };
+        _slideHandler = (_, _) =>
+        {
+            double t = Math.Min(1.0, sw.Elapsed.TotalMilliseconds / duration.TotalMilliseconds);
+            if (t >= 1.0 || IsClosed || _hidden)
+            {
+                StopSlide();
+                // Destino recalculado al final por si algo cambió durante el deslizamiento.
+                if (!IsClosed && !_hidden) AnchorToEdge();
+                return;
+            }
+            double k = ease.Ease(t);
+            Left = x0 + (g.Left - x0) * k;
+            if (Math.Abs(g.Top - y0) > 0.001) Top = y0 + (g.Top - y0) * k;
+        };
+        System.Windows.Media.CompositionTarget.Rendering += _slideHandler;
+    }
+
     public void AnchorToEdge()
     {
+        StopSlide(); // cualquier reposicionamiento directo corta el deslizamiento y salta al destino
         // _edgeHwnd es Zero en modo escritorio: el ancla es el monitor.
         if (!_isAnchorAlive()) return;
         double w = EffectiveWidth;
@@ -531,18 +589,25 @@ public partial class AppHostWindow : Window
 
     private void GripLeft_DragDelta(object sender, DragDeltaEventArgs e)
     {
+        // Si el grip se aprieta durante el deslizamiento del dock, el arrastre arranca
+        // desde el destino y no desde una posición intermedia.
+        if (_slideHandler != null) AnchorToEdge();
         double newW = Width - e.HorizontalChange;
         Apply(newW, anchorRight: Left + Width);
     }
 
     private void GripRight_DragDelta(object sender, DragDeltaEventArgs e)
     {
+        // Si el grip se aprieta durante el deslizamiento del dock, el arrastre arranca
+        // desde el destino y no desde una posición intermedia.
+        if (_slideHandler != null) AnchorToEdge();
         double newW = Width + e.HorizontalChange;
         Apply(newW, anchorLeft: Left);
     }
 
     private void Apply(double newW, double? anchorRight = null, double? anchorLeft = null)
     {
+        StopSlide();
         double maxW = _maxWidth();
         newW = Math.Clamp(newW, PanelGeometry.MinPanel, maxW);
 
@@ -860,6 +925,7 @@ public partial class AppHostWindow : Window
     /// </summary>
     private void HidePanel(string reason = "?")
     {
+        StopSlide();
         if (DebugLog.Enabled)
             DebugLog.Write($"HidePanel app={_app.Name} reason={reason} cursorFlags={Win32.GetCursorFlags()}");
 

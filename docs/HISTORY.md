@@ -18,6 +18,17 @@ relevante. Las 5 entradas más recientes van completas; las anteriores se conden
 
 ---
 
+## 2026-12-31 — El dock se oculta con un panel abierto
+- **Spec:** docs/specs/005-dock-se-oculta-con-panel/
+- **Commits:** sin commit
+- **Qué cambió:**
+  - Switch nuevo en Configuración → Dock (apagado por defecto, se sincroniza): al abrir una app, el dock se colapsa en el mismo clic y el panel abre directo a ~20 DIP del borde visible, sin tapar la pestaña.
+  - El dock vuelve al llevar el cursor al borde, quedándose unos 180 ms, o con clic en la pestaña. Tras abrir un panel, el redespliegue queda bloqueado 500 ms y hasta que el cursor salga del borde. No cambia de estado con un botón del mouse apretado ni durante la animación de apertura. Con un panel abierto se vuelve a colapsar tras 700 ms con el cursor afuera.
+  - Bordes laterales: el panel se desliza junto con la barra, con la misma duración y curva (mueve la ventana cuadro a cuadro). Arriba y abajo: el panel cambia de alto de un salto. Con `PanelAnimation = Off`: salto.
+  - Con el switch apagado, el comportamiento es el de antes. Material queda fuera (D-022).
+- **Piezas nuevas:** `HideDockWithPanel`; `DockBarWindow.PanelsAtEdge` / `CollapseForPanel` / `EdgeGap`; `OverlayManager.IsRevealing` / `OnPanelsAtEdgeChanged` y ancla virtual en `AnchorRectFor`; `AppHostWindow.SlideTo`; `PanelGeometry.AnchorMargin`; `Win32.GetAsyncKeyState`. Claves `Settings_HideDockWithPanel(Desc)`.
+- **Pendiente:** prueba manual (checklist en `tasks.md`); QP-065 a QP-067.
+
 ## 2026-12-23 — Imágenes de la ficha de la Store rehechas con Windows 11 (QP-061)
 - **Spec:** sin spec
 - **Commits:** sin commit
@@ -60,17 +71,8 @@ relevante. Las 5 entradas más recientes van completas; las anteriores se conden
 - **Piezas nuevas:** `IconCache.Adopt` / `AdoptCore` / `OfferPageIcon`; `FaviconChanged` en `AppHostWindow`; `IconUpdated` en `ManageAppsWindow` y `AddAppDialog`; `IconUrl` en los presets. Sin settings ni claves nuevas.
 - **Pendiente:** prueba manual (checklist en `tasks.md`); QP-057 a QP-060.
 
-## 2026-12-05 — Enrutado de links unificado
-- **Spec:** docs/specs/003-enrutado-de-links/
-- **Commits:** `404658f`
-- **Qué cambió:**
-  - Navegaciones y ventanas nuevas usan el mismo clasificador: mismo dominio base que la app o login → panel; resto → navegador (D-018). Cambiar de cuenta en Gmail/Calendar queda en el panel.
-  - El dominio base contempla dominios de país (`banco.com.uy` ≠ `tienda.com.uy`) y compara en punycode (`IdnHost`).
-  - Facebook ya no es interno entero: solo sus rutas de login, OAuth y 2FA.
-- **Piezas nuevas:** `Core/LinkClassifier.cs` (`RegistrableDomain`, `IsAuthUrl`, `IsInternal`); se quitaron `IsSameApp`, `RootDomain`, `IsAuthUrl` y `AuthHosts` de `AppHostWindow`. Sin settings ni claves nuevas.
-- **Pendiente:** prueba manual (checklist en `tasks.md`); QP-054 a QP-056.
-
 ## Anteriores
+- **Spec 003 (2026-12-05, `404658f`)** — Enrutado de links unificado: mismo dominio base o login → panel, resto → navegador (D-018); `Core/LinkClassifier.cs`. Pendiente: QP-054 a QP-056.
 - **Logins en ventana nueva (2026-12-05, `c7c713b`)** — Links `_blank` a proveedores de login quedan en el panel; popups OAuth en `AuthPopupWindow` con el mismo perfil; `AuthHosts` compara por dominio exacto o subdominio. Pendiente: QP-053.
 - **Spec 002 (2026-11-29, `5e697b0`)** — Preview nítida con escalado (QP-011), precarga deshabilitada con Lite (QP-025), escritura atómica de `settings.json` (QP-047), entorno de WebView2 descartado si su navegador muere (QP-020). Pendiente: QP-052.
 - **Spec 001 (2026-11-29, `c2a0792`)** — Realtime sube lo pendiente al salir (QP-005), preview cortada al minimizar (QP-022), `history.json` corrupto apartado (QP-014), caché negativa de íconos locales (QP-007). Pendiente: QP-046 a QP-048, QP-050.
