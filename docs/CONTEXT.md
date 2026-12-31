@@ -74,7 +74,7 @@ identificadores siguen llamándose QuickPanel y no se renombran.
 - **Un perfil de WebView2 por app** dentro de un entorno compartido. Cada ancla (ventana del navegador o monitor) tiene sus propios paneles: con varias ventanas, la misma app existe varias veces (ver decisión pendiente en DECISIONS.md).
 - **Servidores locales:** solo `127.0.0.1`, validando el encabezado `Host`.
 - **Sin paquetes NuGet nuevos.** Sin cambios de versión fuera de una publicación.
-- **Versionado MSIX:** el 4.º dígito es 0 y un número usado en Partner Center no se reutiliza. `MyAppVersion` de `installer.iss` y `Version` del `.csproj` igualan a la última versión publicada en la Store o en GitHub Releases (sin el 4.º dígito); la próxima entrega a la Store no puede ser menor. GitHub 1.0.18 salió antes que la Store (que quedó en 1.0.17.0).
+- **Versionado MSIX:** el 4.º dígito es 0 y un número usado en Partner Center no se reutiliza. `MyAppVersion` de `installer.iss` y `Version` del `.csproj` igualan a la última versión publicada en la Store o en GitHub Releases (sin el 4.º dígito); la próxima entrega a la Store no puede ser menor. Hoy los dos canales van en 1.0.19 (GitHub publicada; Store enviada a certificación el 2026-12-31).
 
 ## Diagnóstico
 

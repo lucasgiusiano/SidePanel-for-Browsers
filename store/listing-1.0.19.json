@@ -1,0 +1,114 @@
+{
+  "version": "1.0.19",
+  "notes": "Textos de la ficha de la Store para 1.0.19. Lo aplica store/update-listing.ps1 sobre el CSV exportado de Partner Center. description reemplaza la descripcion completa; descriptionAppend agrega viñetas despues de la ultima viñeta existente; releaseNotes reemplaza las notas; features pisa solo las filas FeatureN indicadas.",
+  "languages": {
+    "en": {
+      "descriptionAppend": [
+        "- Hide the dock while a panel is open to get more room"
+      ],
+      "releaseNotes": [
+        "New: Hide the dock while a panel is open — the dock slides away and the panel moves to the edge, so you get more room. Turn it on in Settings → Dock.",
+        "New: After an update, a window shows what's new, with a button to turn on new features."
+      ],
+      "features": {
+        "15": "Dock on the left, right or bottom edge (top in desktop mode), in three sizes, and it can hide while you use a panel"
+      }
+    },
+    "es-es": {
+      "descriptionAppend": [
+        "- Ocultá el dock mientras usás un panel para ganar espacio"
+      ],
+      "releaseNotes": [
+        "Nuevo: Ocultá el dock mientras usás un panel: el dock se esconde y el panel se acerca al borde para darte más espacio. Activalo en Configuración → Dock.",
+        "Nuevo: Después de actualizar, una ventana muestra las novedades, con un botón para activar las funciones nuevas."
+      ],
+      "features": {
+        "15": "Dock en el borde izquierdo, derecho o inferior (superior en modo escritorio), en tres tamaños, y se puede ocultar mientras usás un panel"
+      }
+    },
+    "de": {
+      "descriptionAppend": [
+        "- Dock bei geöffnetem Panel ausblenden, für mehr Platz"
+      ],
+      "releaseNotes": [
+        "Neu: Dock bei geöffnetem Panel ausblenden — das Dock gleitet weg und das Panel rückt an den Rand, damit du mehr Platz hast. Aktivierbar unter Einstellungen → Dock.",
+        "Neu: Nach einem Update zeigt ein Fenster die Neuigkeiten, mit einer Schaltfläche zum Aktivieren neuer Funktionen."
+      ],
+      "features": {
+        "15": "Dock am linken, rechten oder unteren Rand (oben im Desktop-Modus), in drei Größen — auf Wunsch ausgeblendet, während du ein Panel nutzt"
+      }
+    },
+    "fr": {
+      "descriptionAppend": [
+        "- Masquez le dock quand un panneau est ouvert pour gagner de la place"
+      ],
+      "releaseNotes": [
+        "Nouveau : Masquez le dock quand un panneau est ouvert — le dock se retire et le panneau se rapproche du bord pour vous laisser plus de place. À activer dans Paramètres → Dock.",
+        "Nouveau : Après une mise à jour, une fenêtre présente les nouveautés, avec un bouton pour activer les nouvelles fonctions."
+      ],
+      "features": {
+        "15": "Dock sur le bord gauche, droit ou inférieur (supérieur en mode bureau), en trois tailles, masquable pendant l'utilisation d'un panneau"
+      }
+    },
+    "it": {
+      "descriptionAppend": [
+        "- Nascondi il dock con un pannello aperto per avere più spazio"
+      ],
+      "releaseNotes": [
+        "Novità: Nascondi il dock con un pannello aperto — il dock scorre via e il pannello si avvicina al bordo per darti più spazio. Attivalo in Impostazioni → Dock.",
+        "Novità: Dopo un aggiornamento, una finestra mostra le novità, con un pulsante per attivare le nuove funzioni."
+      ],
+      "features": {
+        "15": "Dock sul bordo sinistro, destro o inferiore (superiore in modalità desktop), in tre dimensioni, nascondibile mentre usi un pannello"
+      }
+    },
+    "pt": {
+      "descriptionAppend": [
+        "- Oculte o dock com um painel aberto para ganhar espaço"
+      ],
+      "releaseNotes": [
+        "Novo: Oculte o dock com um painel aberto — o dock se recolhe e o painel se aproxima da borda para dar mais espaço. Ative em Configurações → Dock.",
+        "Novo: Depois de uma atualização, uma janela mostra as novidades, com um botão para ativar os novos recursos."
+      ],
+      "features": {
+        "15": "Dock na borda esquerda, direita ou inferior (superior no modo área de trabalho), em três tamanhos, e pode se ocultar enquanto você usa um painel"
+      }
+    },
+    "zh": {
+      "descriptionAppend": [
+        "- 開啟面板時可隱藏停駐列,騰出更多空間"
+      ],
+      "releaseNotes": [
+        "新功能:開啟面板時可隱藏停駐列——停駐列滑出隱藏,面板移向邊緣,留出更多空間。可在「設定 → 停駐列」中開啟。",
+        "新功能:更新後會以視窗顯示新功能,並可一鍵開啟。"
+      ],
+      "features": {
+        "15": "停駐列可置於左、右或下緣(桌面模式下也可置於上緣),提供三種大小,使用面板時可自動隱藏"
+      }
+    },
+    "zh-hans": {
+      "descriptionAppend": [
+        "- 打开面板时可隐藏停靠栏,腾出更多空间"
+      ],
+      "releaseNotes": [
+        "新功能:打开面板时可隐藏停靠栏——停靠栏滑出隐藏,面板移向边缘,留出更多空间。可在“设置 → 停靠栏”中开启。",
+        "新功能:更新后会以窗口显示新功能,并可一键开启。"
+      ],
+      "features": {
+        "15": "停靠栏可置于左、右或下边缘(桌面模式下也可置于上边缘),提供三种大小,使用面板时可自动隐藏"
+      }
+    },
+    "ja": {
+      "descriptionAppend": [
+        "・パネルを開いている間はドックを隠して、より広く使えます"
+      ],
+      "releaseNotes": [
+        "新機能:パネルを開いている間はドックを隠せるように——ドックが隠れ、パネルが端に寄るので、より広く使えます。設定 → ドックでオンにできます。",
+        "新機能:アップデート後に新機能をウィンドウで表示し、ボタンひとつでオンにできます。"
+      ],
+      "features": {
+        "15": "ドックは左・右・下端に配置可能(デスクトップモードでは上端も)、3 つのサイズから選択でき、パネル使用中は隠すことも可能"
+      }
+    }
+  }
+}

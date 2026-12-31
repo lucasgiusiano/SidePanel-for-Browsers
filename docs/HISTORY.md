@@ -18,9 +18,19 @@ relevante. Las 5 entradas más recientes van completas; las anteriores se conden
 
 ---
 
+## 2026-12-31 — Publicación 1.0.19
+- **Spec:** sin spec (skill `/release`)
+- **Commits:** `30b147d` (dock oculto con panel), `bc2dbe5` (ventana de novedades), `7a59bda` (versión 1.0.19, tag `v1.0.19`); listing y docs en el commit de cierre
+- **Qué cambió:**
+  - GitHub Release `v1.0.19` con instalador, ZIP portable y notas: dock oculto con un panel abierto y ventana de novedades.
+  - Store: *Submission 10* con las fichas de los 9 idiomas por CSV (notas de la versión, viñeta nueva y característica 15 del dock) y el paquete `1.0.19.0` armado con `store/build-msix.ps1`. Lucas subió el paquete y la envió a certificación el 2026-12-31.
+  - La *Submission 9* (1.0.18.0) ya estaba certificada y publicada (QP-061 resuelto).
+- **Piezas nuevas:** `store/listing-1.0.19.json`.
+- **Pendiente:** resultado de la certificación de la *Submission 10*; prueba manual de las specs 005 y 006 (QP-065, QP-068).
+
 ## 2026-12-31 — Ventana de novedades al actualizar
 - **Spec:** docs/specs/006-ventana-de-novedades/
-- **Commits:** ver la entrada de la publicación 1.0.19
+- **Commits:** `bc2dbe5`
 - **Qué cambió:**
   - La primera vez que la app arranca en una versión nueva (Store y GitHub, nunca en la primera instalación), a los 8 s se abre una ventana con las novedades de las versiones salteadas. Cada novedad puede tener un botón "Activar" (en 1.0.19: ocultar el dock con un panel abierto, solo en estilo Dock).
   - Si se muestran novedades, el pedido de reseña pasa al arranque siguiente. Si la app se cierra antes de mostrarlas, se reintenta.
@@ -59,19 +69,8 @@ relevante. Las 5 entradas más recientes van completas; las anteriores se conden
 - **Piezas nuevas:** `store/bump-version.ps1`, `store/build-msix.ps1`, `store/update-listing.ps1`, `store/listing-1.0.18.json`, `.claude/skills/release/SKILL.md`. `Package.appxmanifest` en 1.0.18.0.
 - **Pendiente:** resultado de la certificación (QP-061); QP-062 a QP-064.
 
-## 2026-12-17 — Nombre visible "SidePanel for Browsers"
-- **Spec:** sin spec
-- **Commits:** `8276068` (links del repo), `01df25e` (texto visible, instalador y versión 1.0.18)
-- **Qué cambió:**
-  - El repo de GitHub pasó a `SidePanel-for-Browsers` y el de la landing a `SidePanel-for-Browsers-Page` (GitHub redirige las URLs viejas).
-  - Todo texto visible de la app dice "SidePanel for Browsers": títulos de ventana, MessageBox, tooltip de la bandeja, versión en Configuración, exportar configuración y los 9 idiomas de `Translations.cs`.
-  - El instalador se llama "SidePanel for Browsers" (antes "SidePanel for Edge") y borra los accesos directos con el nombre viejo al actualizar.
-  - El código, el `.exe`, las rutas de datos (`%AppData%\QuickPanel`) y los identificadores siguen como QuickPanel (D-020).
-  - Versión 1.0.18 publicada en GitHub Releases (el anterior era `v1.0.12`); la Store sigue en 1.0.17.0.
-- **Piezas nuevas:** `[InstallDelete]` en `installer.iss`. Sin settings ni claves nuevas.
-- **Pendiente:** prueba manual: textos en Configuración, bandeja y diálogos; actualizar con el instalador sobre una versión previa y ver que no queden accesos directos duplicados.
-
 ## Anteriores
+- **Nombre visible (2026-12-17, `8276068`, `01df25e`)** — Todo texto visible dice "SidePanel for Browsers"; repo renombrado; instalador con el nombre nuevo que borra los accesos viejos (D-020).
 - **Spec 004 (2026-12-05, `41ad634`)** — Íconos correctos: todo pasa por `IconCache`, solo respuestas que son imagen, ícono declarado por la página si el host no tiene `favicon.ico` (D-019). Pendiente: QP-057 a QP-060.
 - **Spec 003 (2026-12-05, `404658f`)** — Enrutado de links unificado: mismo dominio base o login → panel, resto → navegador (D-018); `Core/LinkClassifier.cs`. Pendiente: QP-054 a QP-056.
 - **Logins en ventana nueva (2026-12-05, `c7c713b`)** — Links `_blank` a proveedores de login quedan en el panel; popups OAuth en `AuthPopupWindow` con el mismo perfil; `AuthHosts` compara por dominio exacto o subdominio. Pendiente: QP-053.
